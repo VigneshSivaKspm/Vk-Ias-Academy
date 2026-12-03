@@ -5,7 +5,6 @@ import { MainLayout } from '@/components/layout/MainLayout';
 import { PageMeta } from '@/components/seo/PageMeta';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { useSiteData } from '@/context/SiteContext';
-import { useLanguage } from '@/context/LanguageContext';
 
 const CA_CATEGORIES = [
   'All',
@@ -23,7 +22,6 @@ const CA_CATEGORIES = [
 
 export function ArticlesPage({ kind }: { kind: 'current-affairs' | 'blog' }) {
   const { data } = useSiteData();
-  const { pick } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [search, setSearch] = useState('');
   const [dateFilter, setDateFilter] = useState('');
@@ -173,7 +171,7 @@ export function ArticlesPage({ kind }: { kind: 'current-affairs' | 'blog' }) {
                   </div>
                   <h2 className="text-2xl font-bold text-[#0B1930]">
                     <Link to={`${basePath}/${featured.slug}`} className="hover:underline decoration-[#C6A15B]">
-                      {pick(featured.title, featured.titleTa)}
+                      {featured.title}
                     </Link>
                   </h2>
                   <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
@@ -218,7 +216,7 @@ export function ArticlesPage({ kind }: { kind: 'current-affairs' | 'blog' }) {
                           to={`${basePath}/${a.slug}`}
                           className="hover:underline decoration-[#C6A15B]"
                         >
-                          {pick(a.title, a.titleTa)}
+                          {a.title}
                         </Link>
                       </h3>
                       <p className="text-sm text-[#475569] line-clamp-3">{a.summary}</p>

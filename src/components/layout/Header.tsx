@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   ChevronDown,
-  Globe,
   Mail,
   Menu,
   Phone,
@@ -19,7 +18,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useSiteData } from '@/context/SiteContext';
 
 export function Header() {
-  const { t, toggleLang, pick } = useLanguage();
+  const { t } = useLanguage();
   const { data } = useSiteData();
   const location = useLocation();
   const settings = data?.settings;
@@ -137,7 +136,7 @@ export function Header() {
                 >
                   <Sparkles className="h-3.5 w-3.5 text-[#C6A15B] shrink-0" aria-hidden="true" />
                   <span className="truncate max-w-[260px] sm:max-w-md">
-                    {pick(currentAnnouncement.title, currentAnnouncement.titleTa)}
+                    {currentAnnouncement.title}
                   </span>
                   <ArrowRight className="h-3 w-3 text-[#C6A15B] shrink-0" aria-hidden="true" />
                 </Link>
@@ -148,21 +147,10 @@ export function Header() {
               {flags?.admissions !== false && (
                 <Link
                   to="/admissions"
-                  className="hidden sm:inline-block text-slate-200 hover:text-[#C6A15B] font-medium transition-colors"
+                  className="inline-block text-slate-200 hover:text-[#C6A15B] font-medium transition-colors"
                 >
                   {t.utility.counsellingLink}
                 </Link>
-              )}
-              {flags?.bilingualTamil !== false && (
-                <button
-                  type="button"
-                  onClick={toggleLang}
-                  className="inline-flex items-center gap-1.5 rounded border border-white/20 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-white hover:border-[#C6A15B] hover:text-[#C6A15B] transition-colors cursor-pointer"
-                  aria-label="Switch website language between English and Tamil"
-                >
-                  <Globe className="h-3 w-3 text-[#C6A15B]" aria-hidden="true" />
-                  <span>{t.nav.languageLabel}</span>
-                </button>
               )}
             </div>
           </div>

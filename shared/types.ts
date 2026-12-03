@@ -9,7 +9,7 @@ export type LearningMode =
   | 'Weekend'
   | 'Evening';
 
-export type InstructionLanguage = 'English' | 'Tamil' | 'Bilingual';
+export type InstructionLanguage = 'English';
 
 export type EnquiryStatus =
   | 'New'
@@ -33,7 +33,6 @@ export interface FeatureFlags {
   facultyPage: boolean;
   resultsPage: boolean;
   testimonialsSection: boolean;
-  bilingualTamil: boolean;
   studentPortalButton: boolean;
 }
 
@@ -70,11 +69,9 @@ export interface WebsiteSettings {
 export interface CourseCategory {
   id: number;
   name: string;
-  nameTa?: string;
   slug: string;
   examTrack: ExamTrack;
   description: string;
-  descriptionTa?: string;
   sortOrder: number;
   status: PublicationStatus;
 }
@@ -83,7 +80,6 @@ export interface CourseModuleItem {
   id: number;
   courseId: number;
   title: string;
-  titleTa?: string;
   subjectArea: string;
   hoursEstimate?: string;
   topics: string[];
@@ -102,10 +98,8 @@ export interface Course {
   categoryName: string;
   slug: string;
   title: string;
-  titleTa?: string;
   examTrack: ExamTrack;
   shortDescription: string;
-  shortDescriptionTa?: string;
   overview: string;
   whoShouldJoin: string[];
   learningObjectives: string[];
@@ -173,7 +167,6 @@ export interface Article {
   slug: string;
   kind: 'current-affairs' | 'blog';
   title: string;
-  titleTa?: string;
   category: string;
   summary: string;
   contentMarkdown: string;
@@ -196,7 +189,6 @@ export interface AcademicResource {
   subject: string;
   year: number | null;
   title: string;
-  titleTa?: string;
   description: string;
   sourceAttribution: string;
   officialDistinctionNote: string;
@@ -224,7 +216,6 @@ export interface Testimonial {
   studentName: string;
   programmeName: string;
   quote: string;
-  quoteTa?: string;
   photoUrl: string | null;
   videoUrl: string | null;
   hasPermission: boolean;
@@ -234,7 +225,6 @@ export interface Testimonial {
 export interface Announcement {
   id: number;
   title: string;
-  titleTa?: string;
   linkUrl: string;
   linkLabel: string;
   priority: number;
@@ -246,9 +236,7 @@ export interface FaqEntry {
   id: number;
   category: string;
   question: string;
-  questionTa?: string;
   answer: string;
-  answerTa?: string;
   sortOrder: number;
   status: PublicationStatus;
 }

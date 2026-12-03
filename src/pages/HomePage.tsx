@@ -30,7 +30,7 @@ import { useSiteData } from '@/context/SiteContext';
 type CourseTab = 'all' | 'UPSC' | 'TNPSC' | 'online' | 'Test Series';
 
 export function HomePage() {
-  const { t, pick } = useLanguage();
+  const { t } = useLanguage();
   const { data, loading, error, refresh } = useSiteData();
   const settings = data?.settings;
   const flags = settings?.featureFlags;
@@ -38,7 +38,6 @@ export function HomePage() {
   const [activeTab, setActiveTab] = useState<CourseTab>('all');
   const [batchExamFilter, setBatchExamFilter] = useState<string>('All');
   const [batchModeFilter, setBatchModeFilter] = useState<string>('All');
-  const [batchLangFilter, setBatchLangFilter] = useState<string>('All');
 
   const courses = useMemo(() => data?.courses ?? [], [data?.courses]);
   const batches = useMemo(() => data?.batches ?? [], [data?.batches]);
@@ -80,10 +79,9 @@ export function HomePage() {
     return batches.filter((b) => {
       if (batchExamFilter !== 'All' && b.examTrack !== batchExamFilter) return false;
       if (batchModeFilter !== 'All' && b.learningMode !== batchModeFilter) return false;
-      if (batchLangFilter !== 'All' && b.language !== batchLangFilter) return false;
       return true;
     });
-  }, [batches, batchExamFilter, batchModeFilter, batchLangFilter]);
+  }, [batches, batchExamFilter, batchModeFilter]);
 
   const featuredArticle = articles.find((a) => a.kind === 'current-affairs') || articles[0];
   const secondaryArticles = articles.filter((a) => a.id !== featuredArticle?.id).slice(0, 3);
@@ -480,7 +478,7 @@ export function HomePage() {
             </div>
 
             {/* Filters */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 max-w-2xl">
               <div>
                 <label
                   htmlFor="home-batch-exam"
@@ -517,25 +515,6 @@ export function HomePage() {
                   <option value="Classroom">Classroom</option>
                   <option value="Live Online">Live Online</option>
                   <option value="Weekend">Weekend</option>
-                </select>
-              </div>
-              <div>
-                <label
-                  htmlFor="home-batch-lang"
-                  className="block text-[11px] font-bold uppercase tracking-wider text-[#475569]"
-                >
-                  {t.batches.filters.language}
-                </label>
-                <select
-                  id="home-batch-lang"
-                  value={batchLangFilter}
-                  onChange={(e) => setBatchLangFilter(e.target.value)}
-                  className="mt-1 block w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F172A]"
-                >
-                  <option value="All">{t.batches.filters.all}</option>
-                  <option value="English">English</option>
-                  <option value="Tamil">Tamil</option>
-                  <option value="Bilingual">Bilingual</option>
                 </select>
               </div>
             </div>
@@ -977,7 +956,7 @@ export function HomePage() {
                         to={`/current-affairs/${featuredArticle.slug}`}
                         className="hover:underline decoration-[#C6A15B]"
                       >
-                        {pick(featuredArticle.title, featuredArticle.titleTa)}
+                        {featuredArticle.title}
                       </Link>
                     </h3>
                     <p className="text-sm leading-relaxed text-[#475569]">{featuredArticle.summary}</p>
@@ -1049,7 +1028,7 @@ export function HomePage() {
                         {resItem.examTrack} · {resItem.subject}
                       </div>
                       <div className="text-sm font-bold text-[#0B1930] mt-0.5">
-                        {pick(resItem.title, resItem.titleTa)}
+                        {resItem.title}
                       </div>
                     </div>
                     {resItem.downloadUrl && (
@@ -1072,7 +1051,7 @@ export function HomePage() {
                         to={`/${a.kind === 'blog' ? 'blog' : 'current-affairs'}/${a.slug}`}
                         className="text-sm font-bold text-[#0B1930] hover:underline"
                       >
-                        {pick(a.title, a.titleTa)}
+                        {a.title}
                       </Link>
                     </div>
                     <ArrowRight className="h-4 w-4 text-[#9D7938] shrink-0" />
@@ -1113,7 +1092,7 @@ export function HomePage() {
               {testimonials.map((item) => (
                 <blockquote key={item.id} className="card-editorial p-6 space-y-4">
                   <p className="text-sm leading-relaxed text-[#334155]">
-                    &ldquo;{pick(item.quote, item.quoteTa)}&rdquo;
+                    &ldquo;{item.quote}&rdquo;
                   </p>
                   <footer className="text-xs font-semibold text-[#0B1930]">
                     {item.studentName} · <span className="text-[#64748B]">{item.programmeName}</span>
@@ -1183,9 +1162,9 @@ export function HomePage() {
             <Accordion
               items={faqs.slice(0, 6).map((f) => ({
                 id: String(f.id),
-                title: pick(f.question, f.questionTa),
+                title: f.question,
                 subtitle: f.category,
-                body: <p>{pick(f.answer, f.answerTa)}</p>,
+                body: <p>{f.answer}</p>,
               }))}
             />
           </div>

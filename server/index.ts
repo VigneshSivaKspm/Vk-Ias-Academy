@@ -10,10 +10,29 @@ import { publicRouter } from './routes/public.js';
 import { adminRouter } from './routes/admin.js';
 import { seoRouter } from './routes/seo.js';
 
-export function createApp() {
+export function createApiApp() {
   const db = getDb();
   seedDatabase(db);
 
+  const apiApp = express();
+  apiApp.set('trust proxy', 1);
+  apiApp.use(express.json({ limit: '256kb' }));
+  apiApp.use(cookieParser());
+
+  apiApp.use('/api', publicRouter);
+  apiApp.use('/api/admin', adminRouter);
+  apiApp.use('/', seoRouter);
+
+  // Safe JSON error handler
+  apiApp.use((err: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+    console.error('[VKIAS API Error]', err.message);
+    res.status(500).json({ error: 'An unexpected internal error occurred. Please try again shortly.' });
+  });
+
+  return apiApp;
+}
+
+export function createApp() {
   const app = express();
   app.set('trust proxy', 1);
 
@@ -44,12 +63,8 @@ export function createApp() {
     })
   );
 
-  app.use(express.json({ limit: '256kb' }));
-  app.use(cookieParser());
-
-  app.use('/api', publicRouter);
-  app.use('/api/admin', adminRouter);
-  app.use('/', seoRouter);
+  const apiApp = createApiApp();
+  app.use(apiApp);
 
   // Serve built Vite SPA in production
   const distDir = path.resolve(process.cwd(), 'dist');
@@ -65,12 +80,6 @@ export function createApp() {
     });
   }
 
-  // Safe global error handler (never leaks stack traces to clients)
-  app.use((err: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
-    console.error('[VKIAS Server Error]', err.message);
-    res.status(500).json({ error: 'An unexpected internal error occurred. Please try again shortly.' });
-  });
-
   return app;
 }
 
@@ -79,6 +88,6 @@ if (isMain) {
   const port = Number(process.env.PORT) || 4000;
   const app = createApp();
   app.listen(port, () => {
-    console.log(`VK IAS ACADEMY API server listening on http://localhost:${port}`);
+    console.log(`VK IAS ACADEMY server listening on http://localhost:${port}`);
   });
 }

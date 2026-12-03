@@ -12,16 +12,14 @@ export function UpcomingBatchesPage() {
 
   const [exam, setExam] = useState('All');
   const [mode, setMode] = useState('All');
-  const [language, setLanguage] = useState('All');
 
   const filtered = useMemo(() => {
     return batches.filter((b) => {
       if (exam !== 'All' && b.examTrack !== exam) return false;
       if (mode !== 'All' && b.learningMode !== mode) return false;
-      if (language !== 'All' && b.language !== language) return false;
       return true;
     });
-  }, [batches, exam, mode, language]);
+  }, [batches, exam, mode]);
 
   return (
     <MainLayout>
@@ -49,7 +47,7 @@ export function UpcomingBatchesPage() {
 
       <section className="section-pad bg-white">
         <div className="container-academy space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 max-w-2xl">
             <div>
               <label htmlFor="ub-exam" className="block text-xs font-bold uppercase text-[#475569]">
                 Examination
@@ -80,22 +78,6 @@ export function UpcomingBatchesPage() {
                 <option value="Classroom">Classroom</option>
                 <option value="Live Online">Live Online</option>
                 <option value="Weekend">Weekend</option>
-              </select>
-            </div>
-            <div>
-              <label htmlFor="ub-lang" className="block text-xs font-bold uppercase text-[#475569]">
-                Language
-              </label>
-              <select
-                id="ub-lang"
-                value={language}
-                onChange={(e) => setLanguage(e.target.value)}
-                className="mt-1 block w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
-              >
-                <option value="All">All Languages</option>
-                <option value="English">English</option>
-                <option value="Tamil">Tamil</option>
-                <option value="Bilingual">Bilingual</option>
               </select>
             </div>
           </div>

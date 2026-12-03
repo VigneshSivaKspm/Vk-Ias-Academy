@@ -48,7 +48,6 @@ export function seedDatabase(db: DatabaseSync): void {
       facultyPage: false, // Unpublished until verified faculty profiles are provided
       resultsPage: false, // Unpublished until verified student results are provided
       testimonialsSection: false, // Unpublished until verified testimonials with permission exist
-      bilingualTamil: true,
       studentPortalButton: false, // Hidden until student portal LMS auth is activated
     };
 
@@ -85,22 +84,33 @@ export function seedDatabase(db: DatabaseSync): void {
   const catCount = (
     db.prepare('SELECT COUNT(*) as cnt FROM course_categories').get() as { cnt: number }
   ).cnt;
-  if (catCount > 0) return;
+  if (catCount > 0) {
+    // Ensure existing DB rows stay synchronized with English-only configuration
+    db.prepare(`UPDATE courses SET title_ta = '', short_description_ta = '', languages_json = '["English"]'`).run();
+    db.prepare(`UPDATE batches SET language = 'English'`).run();
+    db.prepare(`UPDATE announcements SET title_ta = ''`).run();
+    db.prepare(`UPDATE faqs SET question_ta = '', answer_ta = ''`).run();
+    db.prepare(
+      `UPDATE faqs SET answer = 'All proposed UPSC CSE and TNPSC foundation courses, notes, and assessment modules are structured in English medium.' WHERE category = 'Language & Medium'`
+    ).run();
+    db.prepare(
+      `UPDATE test_series SET title = 'TNPSC Group I, II & IV Assessment Series', evaluation_summary = 'Detailed explanatory keys in English with dedicated descriptive review for Group I & II Mains.' WHERE slug = 'tnpsc-bilingual-tests'`
+    ).run();
+    return;
+  }
 
   // 1. Seed Course Categories
   const insertCat = db.prepare(`
     INSERT INTO course_categories (name, name_ta, slug, exam_track, description, description_ta, sort_order, status)
-    VALUES (?, ?, ?, ?, ?, ?, ?, 'preview')
+    VALUES (?, '', ?, ?, ?, '', ?, 'preview')
   `);
 
   const catUpscId = Number(
     insertCat.run(
       'UPSC Civil Services Programmes',
-      'யுபிஎஸ்சி குடிமைப் பணி பாடத்திட்டங்கள்',
       'upsc',
       'UPSC',
       'Comprehensive General Studies, CSAT, Optional Subjects, Answer Writing, and Personality Test modules aligned with UPSC CSE stages.',
-      'யுபிஎஸ்சி முதல்நிலை, முதன்மைத் தேர்வு மற்றும் ஆளுமைத் தேர்வுக்கான ஒருங்கிணைந்த பாடத்திட்டங்கள்.',
       1
     ).lastInsertRowid
   );
@@ -108,11 +118,9 @@ export function seedDatabase(db: DatabaseSync): void {
   const catTnpscId = Number(
     insertCat.run(
       'TNPSC State Services Programmes',
-      'டிஎன்பிஎஸ்சி மாநிலப் பணி பாடத்திட்டங்கள்',
       'tnpsc',
       'TNPSC',
-      'Focused preparation for TNPSC Group I, Group II & IIA, Group IV and VAO examinations with dedicated Tamil & English bilingual support.',
-      'தமிழ் மற்றும் ஆங்கில வழியில் குரூப் I, II/IIA, IV மற்றும் விஏஓ தேர்வுகளுக்கான முழுமையான வழிகாட்டுதல்.',
+      'Focused preparation for TNPSC Group I, Group II & IIA, Group IV and VAO examinations with structured conceptual coaching.',
       2
     ).lastInsertRowid
   );
@@ -120,11 +128,9 @@ export function seedDatabase(db: DatabaseSync): void {
   const catOnlineId = Number(
     insertCat.run(
       'Online & Working Professional Programmes',
-      'ஆன்லைன் மற்றும் பணிபுரியும் தேர்வர்களுக்கான வகுப்புகள்',
       'online',
       'UPSC',
       'Live interactive evening, weekend, and structured recorded pathways built for college students and working professionals.',
-      'கல்லூரி மாணவர்கள் மற்றும் பணிபுரிவோருக்கான மாலை நேர மற்றும் வார இறுதி ஆன்லைன் வகுப்புகள்.',
       3
     ).lastInsertRowid
   );
@@ -132,11 +138,9 @@ export function seedDatabase(db: DatabaseSync): void {
   const catTestId = Number(
     insertCat.run(
       'Test Series & Evaluation Programmes',
-      'தேர்வுத் தொடர் மற்றும் மதிப்பீட்டுத் திட்டங்கள்',
       'test-series',
       'Test Series',
       'Prelims objective test cycles and Mains answer-sheet evaluation frameworks with analytical mentor feedback.',
-      'பயிற்சித் தேர்வுகள், விடைத்தாள் மதிப்பீடு மற்றும் நுணுக்கமான வழிகாட்டுதல்.',
       4
     ).lastInsertRowid
   );
@@ -766,16 +770,16 @@ export function seedDatabase(db: DatabaseSync): void {
       c.categoryId,
       c.slug,
       c.title,
-      c.titleTa,
+      '',
       c.examTrack,
       c.shortDescription,
-      c.shortDescriptionTa,
+      '',
       c.overview,
       JSON.stringify(c.whoShouldJoin),
       JSON.stringify(c.learningObjectives),
       JSON.stringify(c.highlights),
       JSON.stringify(c.learningModes),
-      JSON.stringify(c.languages),
+      JSON.stringify(['English']),
       c.duration,
       c.scheduleSummary,
       null,
@@ -846,7 +850,7 @@ export function seedDatabase(db: DatabaseSync): void {
     '10:00 AM – 01:00 PM IST (Mon–Fri)',
     '10 Months',
     'Classroom',
-    'Bilingual',
+    'English',
     'Upcoming'
   );
   insertBatch.run(
@@ -857,7 +861,7 @@ export function seedDatabase(db: DatabaseSync): void {
     '06:30 PM – 08:30 PM IST (Mon–Fri)',
     '8 Months',
     'Live Online',
-    'Tamil',
+    'English',
     'Upcoming'
   );
   insertBatch.run(
@@ -920,11 +924,11 @@ export function seedDatabase(db: DatabaseSync): void {
   );
   insertTs.run(
     'tnpsc-bilingual-tests',
-    'TNPSC Group I, II & IV Bilingual Assessment Series',
+    'TNPSC Group I, II & IV Assessment Series',
     'TNPSC',
     'Unit-Wise Samacheer + Unit 8/9 + Full Mock Cycle',
     'Classroom & Live Online',
-    'Bilingual Tamil & English explanatory keys with dedicated descriptive review for Group I & II Mains.',
+    'Detailed explanatory keys in English with dedicated descriptive review for Group I & II Mains.',
     'Scheduled Sunday 10:00 AM IST cohorts.',
   );
 
@@ -1299,25 +1303,22 @@ KEY REVISION OBSERVATIONS
   // 7. Seed Announcements (Clean, honest, zero fake urgency)
   const insertAnnouncement = db.prepare(`
     INSERT INTO announcements (title, title_ta, link_url, link_label, priority, status)
-    VALUES (?, ?, ?, ?, ?, 'preview')
+    VALUES (?, '', ?, ?, ?, 'preview')
   `);
   insertAnnouncement.run(
     'Explore Proposed UPSC & TNPSC 2027 Curriculum Blueprints',
-    '2027 யுபிஎஸ்சி மற்றும் டிஎன்பிஎஸ்சி பாடத்திட்டக் கட்டமைப்பைப் பார்வையிடுங்கள்',
     '/courses',
     'Explore Courses',
     1
   );
   insertAnnouncement.run(
     'Request Academic Counselling for Upcoming Study Cohorts',
-    'வரவிருக்கும் வகுப்புகளுக்கான கல்வி வழிகாட்டுதலுக்குப் பதிவு செய்யுங்கள்',
     '/admissions',
     'Request Counselling',
     2
   );
   insertAnnouncement.run(
     'New UPSC & TNPSC Syllabus Roadmaps and Study Checklists Available',
-    'புதிய பாடத்திட்ட வழிகாட்டிகள் மற்றும் ஆய்வுப் பட்டியல்கள் வெளியிடப்பட்டுள்ளன',
     '/free-resources',
     'View Resources',
     3
@@ -1326,70 +1327,56 @@ KEY REVISION OBSERVATIONS
   // 8. Seed FAQs (Section 08.15)
   const insertFaq = db.prepare(`
     INSERT INTO faqs (category, question, question_ta, answer, answer_ta, sort_order, status)
-    VALUES (?, ?, ?, ?, ?, ?, 'preview')
+    VALUES (?, ?, '', ?, '', ?, 'preview')
   `);
 
   const faqsData = [
     [
       'Getting Started',
       'How do I begin my UPSC or TNPSC preparation?',
-      'யுபிஎஸ்சி அல்லது டிஎன்பிஎஸ்சி தயாரிப்பை நான் எவ்வாறு தொடங்குவது?',
       'Begin by thoroughly reviewing the official examination syllabus and reading the previous five years of question papers. Establish a strong NCERT (for UPSC) or Samacheer Kalvi (for TNPSC) foundation before moving to advanced reference books. You may also request academic counselling through our admissions desk to map a realistic timeline.',
-      'முதலில் அதிகாரப்பூர்வ பாடத்திட்டத்தையும் கடந்த 5 ஆண்டு வினாத்தாள்களையும் கவனமாகப் படிக்கவும். பின்னர் என்சிஇஆர்டி அல்லது சமச்சீர் கல்வி அடிப்படை நூல்களில் இருந்து தொடங்கவும்.',
       1,
     ],
     [
       'Programmes',
       'What programmes are proposed at VK IAS ACADEMY?',
-      'விகே ஐஏஎஸ் அகாடமியில் என்னென்ன பாடத்திட்டங்கள் முன்மொழியப்பட்டுள்ளன?',
       'Our proposed curriculum architecture supports UPSC GS Foundation, Integrated Prelims & Mains, CSAT, Optional & Interview guidance, Online Evening and Weekend tracks, TNPSC Group I, Group II/IIA, Group IV & VAO preparation, as well as Prelims and Mains Test Series. Confirmed batch schedules are published on the Upcoming Batches page once finalized.',
-      'யுபிஎஸ்சி அடிப்படை வகுப்பு, மாலை நேர மற்றும் வார இறுதி ஆன்லைன் வகுப்புகள், டிஎன்பிஎஸ்சி குரூப் I, II/IIA, IV மற்றும் தேர்வுத் தொடர்கள் திட்டமிடப்பட்டுள்ளன.',
       2,
     ],
     [
       'Learning Modes',
       'Are online classes available for students outside Chennai and working professionals?',
-      'பணிபுரிவோர் மற்றும் வெளியூர் மாணவர்களுக்கான ஆன்லைன் வகுப்புகள் உள்ளனவா?',
       'Yes. Our proposed curriculum structure includes dedicated Live Online weekday evening batches (7:00 PM – 9:30 PM IST) and Weekend cohorts specifically paced for college undergraduates and full-time working professionals across Tamil Nadu and India.',
-      'ஆம். பணிபுரிவோர் மற்றும் கல்லூரி மாணவர்களுக்காக மாலை நேர (7:00 PM – 9:30 PM IST) மற்றும் வார இறுதி நேரலை ஆன்லைன் வகுப்புகள் வடிவமைக்கப்பட்டுள்ளன.',
       3,
     ],
     [
       'Language & Medium',
       'What is the medium of instruction?',
-      'பயிற்று மொழி என்ன?',
-      'UPSC programmes are primarily structured in English with accessible conceptual clarity, while TNPSC Group I, Group II/IIA, and Group IV programmes support English, Tamil, and Bilingual instruction depending on the confirmed cohort.',
-      'யுபிஎஸ்சி வகுப்புகள் ஆங்கில வழியிலும், டிஎன்பிஎஸ்சி வகுப்புகள் தமிழ், ஆங்கிலம் மற்றும் இருமொழி வழிகளிலும் திட்டமிடப்பட்டுள்ளன.',
+      'All proposed UPSC CSE and TNPSC foundation courses, notes, and assessment modules are structured in English medium.',
       4,
     ],
     [
       'Study Materials',
       'Are study materials and practice assessments included?',
-      'பாடக் குறிப்புகளும் பயிற்சித் தேர்வுகளும் பாடத்திட்டத்தில் அடங்குமா?',
       'Each full-length foundation programme is designed to include structured conceptual handouts, syllabus checklists, and scheduled topic assessments. Exact physical vs digital inclusion per confirmed cohort is shared upon official batch release.',
-      'பாடத்திட்டக் கட்டமைப்பில் தொகுக்கப்பட்ட குறிப்புகளும் வாராந்திரப் பயிற்சித் தேர்வுகளும் இணைக்கப்பட்டுள்ளன.',
       5,
     ],
     [
       'Fees & Admissions',
       'How can I enquire about course fees and official admission schedules?',
-      'கட்டண விவரங்கள் மற்றும் சேர்க்கை அட்டவணையை எவ்வாறு அறிந்து கொள்வது?',
       'Because fee structures and confirmed commencement dates are verified prior to each batch launch rather than estimated, please submit an Admission Counselling request with your preferred exam track so our academic desk can share official details as soon as they are released.',
-      'உறுதி செய்யப்பட்ட கட்டண விவரங்கள் மற்றும் வகுப்புத் தேதிகளைப் பெற எங்கள் கல்வி வழிகாட்டுதல் படிவத்தில் பதிவு செய்யலாம்.',
       6,
     ],
     [
       'Mentorship & Testing',
       'Are standalone Test Series and Mentorship modules available?',
-      'தனிப்பட்ட தேர்வுத் தொடர்கள் மற்றும் வழிகாட்டுதல் திட்டங்கள் உள்ளனவா?',
       'Yes, our course architecture supports standalone UPSC Prelims & Mains Test Series as well as TNPSC Group I & II/IIA test cycles paired with rubric-based evaluation.',
-      'ஆம், யுபிஎஸ்சி மற்றும் டிஎன்பிஎஸ்சி தேர்வுகளுக்கான தனிப்பட்ட தேர்வுத் தொடர்கள் பாடத்திட்டக் கட்டமைப்பில் உள்ளன.',
       7,
     ],
   ];
 
   for (const f of faqsData) {
-    insertFaq.run(f[0], f[1], f[2], f[3], f[4], f[5]);
+    insertFaq.run(f[0], f[1], f[2], f[3]);
   }
 
   // 9. Register Media Assets in Media Library

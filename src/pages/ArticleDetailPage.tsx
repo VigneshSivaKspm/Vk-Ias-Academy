@@ -5,11 +5,9 @@ import type { Article } from '@shared/types';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { PageMeta } from '@/components/seo/PageMeta';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
-import { useLanguage } from '@/context/LanguageContext';
 
 export function ArticleDetailPage({ kind }: { kind: 'current-affairs' | 'blog' }) {
   const { slug } = useParams<{ slug: string }>();
-  const { pick } = useLanguage();
   const [article, setArticle] = useState<Article | null>(null);
   const [related, setRelated] = useState<Article[]>([]);
   const [loadedSlug, setLoadedSlug] = useState<string | undefined>(undefined);
@@ -140,7 +138,7 @@ export function ArticleDetailPage({ kind }: { kind: 'current-affairs' | 'blog' }
                 </div>
 
                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0B1930] leading-tight">
-                  {pick(article.title, article.titleTa)}
+                  {article.title}
                 </h1>
                 <p className="text-base sm:text-lg text-[#475569] leading-relaxed">{article.summary}</p>
 
@@ -273,7 +271,7 @@ export function ArticleDetailPage({ kind }: { kind: 'current-affairs' | 'blog' }
                           to={`${basePath}/${r.slug}`}
                           className="text-sm font-bold text-[#0B1930] hover:underline"
                         >
-                          {pick(r.title, r.titleTa)}
+                          {r.title}
                         </Link>
                       </div>
                     ))}

@@ -43,9 +43,14 @@ export function mapWebsiteSettings(row: Row): WebsiteSettings {
     facultyPage: false,
     resultsPage: false,
     testimonialsSection: false,
-    bilingualTamil: true,
     studentPortalButton: false,
   };
+
+  const parsedFlags = safeJsonParse<Partial<FeatureFlags> & { bilingualTamil?: boolean }>(
+    row.feature_flags_json,
+    {}
+  );
+  const { bilingualTamil: _removedFlag, ...cleanFlags } = parsedFlags;
 
   return {
     id: Number(row.id),
@@ -65,7 +70,7 @@ export function mapWebsiteSettings(row: Row): WebsiteSettings {
     globalSeoTitle: String(row.global_seo_title),
     globalSeoDescription: String(row.global_seo_description),
     disclaimerText: String(row.disclaimer_text),
-    featureFlags: { ...defaultFlags, ...safeJsonParse<Partial<FeatureFlags>>(row.feature_flags_json, {}) },
+    featureFlags: { ...defaultFlags, ...cleanFlags },
     updatedAt: String(row.updated_at),
   };
 }
@@ -74,11 +79,9 @@ export function mapCategory(row: Row): CourseCategory {
   return {
     id: Number(row.id),
     name: String(row.name),
-    nameTa: row.name_ta ? String(row.name_ta) : '',
     slug: String(row.slug),
     examTrack: row.exam_track as CourseCategory['examTrack'],
     description: String(row.description),
-    descriptionTa: row.description_ta ? String(row.description_ta) : '',
     sortOrder: Number(row.sort_order),
     status: row.status as PublicationStatus,
   };
@@ -89,7 +92,6 @@ export function mapCourseModule(row: Row): CourseModuleItem {
     id: Number(row.id),
     courseId: Number(row.course_id),
     title: String(row.title),
-    titleTa: row.title_ta ? String(row.title_ta) : '',
     subjectArea: String(row.subject_area),
     hoursEstimate: row.hours_estimate ? String(row.hours_estimate) : '',
     topics: safeJsonParse<string[]>(row.topics_json, []),
@@ -105,16 +107,14 @@ export function mapCourse(row: Row, modules?: CourseModuleItem[]): Course {
     categoryName: String(row.category_name || ''),
     slug: String(row.slug),
     title: String(row.title),
-    titleTa: row.title_ta ? String(row.title_ta) : '',
     examTrack: row.exam_track as Course['examTrack'],
     shortDescription: String(row.short_description),
-    shortDescriptionTa: row.short_description_ta ? String(row.short_description_ta) : '',
     overview: String(row.overview),
     whoShouldJoin: safeJsonParse<string[]>(row.who_should_join_json, []),
     learningObjectives: safeJsonParse<string[]>(row.learning_objectives_json, []),
     highlights: safeJsonParse<string[]>(row.highlights_json, []),
     learningModes: safeJsonParse(row.learning_modes_json, []),
-    languages: safeJsonParse(row.languages_json, []),
+    languages: ['English'],
     duration: String(row.duration),
     scheduleSummary: String(row.schedule_summary),
     feeDisplay: row.fee_display ? String(row.fee_display) : null,
@@ -150,7 +150,7 @@ export function mapBatch(row: Row): Batch {
     timingIst: String(row.timing_ist),
     duration: String(row.duration),
     learningMode: row.learning_mode as Batch['learningMode'],
-    language: row.language as Batch['language'],
+    language: 'English',
     admissionStatus: row.admission_status as Batch['admissionStatus'],
     brochureUrl: row.brochure_url ? String(row.brochure_url) : null,
     status: row.status as PublicationStatus,
@@ -182,7 +182,6 @@ export function mapArticle(row: Row): Article {
     slug: String(row.slug),
     kind: row.kind as Article['kind'],
     title: String(row.title),
-    titleTa: row.title_ta ? String(row.title_ta) : '',
     category: String(row.category),
     summary: String(row.summary),
     contentMarkdown: String(row.content_markdown),
@@ -207,7 +206,6 @@ export function mapResource(row: Row): AcademicResource {
     subject: String(row.subject),
     year: row.year === null || row.year === undefined ? null : Number(row.year),
     title: String(row.title),
-    titleTa: row.title_ta ? String(row.title_ta) : '',
     description: String(row.description),
     sourceAttribution: String(row.source_attribution),
     officialDistinctionNote: String(row.official_distinction_note),
@@ -239,7 +237,6 @@ export function mapTestimonial(row: Row): Testimonial {
     studentName: String(row.student_name),
     programmeName: String(row.programme_name),
     quote: String(row.quote),
-    quoteTa: row.quote_ta ? String(row.quote_ta) : '',
     photoUrl: row.photo_url ? String(row.photo_url) : null,
     videoUrl: row.video_url ? String(row.video_url) : null,
     hasPermission: Boolean(row.has_permission),
@@ -251,7 +248,6 @@ export function mapAnnouncement(row: Row): Announcement {
   return {
     id: Number(row.id),
     title: String(row.title),
-    titleTa: row.title_ta ? String(row.title_ta) : '',
     linkUrl: String(row.link_url),
     linkLabel: String(row.link_label),
     priority: Number(row.priority),
@@ -265,9 +261,7 @@ export function mapFaq(row: Row): FaqEntry {
     id: Number(row.id),
     category: String(row.category),
     question: String(row.question),
-    questionTa: row.question_ta ? String(row.question_ta) : '',
     answer: String(row.answer),
-    answerTa: row.answer_ta ? String(row.answer_ta) : '',
     sortOrder: Number(row.sort_order),
     status: row.status as PublicationStatus,
   };

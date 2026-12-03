@@ -1,10 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/manrope";
-@import "@fontsource/noto-sans-tamil/400.css";
-@import "@fontsource/noto-sans-tamil/500.css";
-@import "@fontsource/noto-sans-tamil/600.css";
-@import "@fontsource/noto-sans-tamil/700.css";
 
 @theme {
   --color-navy: #0B1930;
@@ -19,9 +15,8 @@
   --color-success: #15803D;
   --color-danger: #DC2626;
 
-  --font-heading: "Manrope Variable", "Manrope", "Noto Sans Tamil", system-ui, sans-serif;
-  --font-sans: "Inter Variable", "Inter", "Noto Sans Tamil", system-ui, sans-serif;
-  --font-tamil: "Noto Sans Tamil", "Inter Variable", system-ui, sans-serif;
+  --font-heading: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
 }
 
 @layer base {
@@ -32,10 +27,6 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-
-  html[lang="ta"] {
-    font-family: var(--font-tamil);
   }
 
   h1, h2, h3, h4, h5, h6 {

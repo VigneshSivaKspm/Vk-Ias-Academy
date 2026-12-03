@@ -101,7 +101,7 @@ export function AboutPage() {
               {
                 icon: Users,
                 title: 'Regional & National Accessibility',
-                text: 'Equally attentive to nationwide UPSC CSE aspirants and bilingual English/Tamil TNPSC preparation across Tamil Nadu districts.',
+                text: 'Equally attentive to nationwide UPSC CSE aspirants and TNPSC preparation across Tamil Nadu districts in clear English medium.',
               },
             ].map((val) => {
               const Icon = val.icon;

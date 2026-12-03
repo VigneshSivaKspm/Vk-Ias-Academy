@@ -318,12 +318,10 @@ export function CounsellingForm({
 
         <div>
           <label htmlFor="enq-language" className="block text-xs font-semibold text-[#0B1930]">
-            Preferred Instruction Language <span className="text-[#DC2626]">*</span>
+            Instruction Medium <span className="text-[#DC2626]">*</span>
           </label>
           <select id="enq-language" className={inputBase} {...register('preferredLanguage')}>
             <option value="English">English</option>
-            <option value="Tamil">Tamil</option>
-            <option value="Bilingual (English & Tamil)">Bilingual (English &amp; Tamil)</option>
           </select>
         </div>
       </div>

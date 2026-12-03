@@ -11,7 +11,6 @@ export const en = {
     requestCounselling: 'Request Counselling',
     bookFreeCounselling: 'Book Free Counselling',
     studentPortal: 'Student Login',
-    languageLabel: 'தமிழ்',
     menuOpen: 'Open navigation menu',
     menuClose: 'Close navigation menu',
     skipToContent: 'Skip to main content',
@@ -31,7 +30,7 @@ export const en = {
     secondaryCtaFree: 'Book Free Counselling',
     cardEyebrow: 'Academic Focus',
     cardTitle: 'UPSC CSE & TNPSC Preparation',
-    cardText: 'Structured conceptual depth, disciplined practice and guided evaluation in English & Tamil.',
+    cardText: 'Structured conceptual depth, disciplined practice and guided evaluation in English.',
   },
   quickNav: {
     title: 'Choose Your Academic Pathway',
@@ -46,7 +45,7 @@ export const en = {
       {
         key: 'tnpsc',
         title: 'TNPSC Preparation',
-        description: 'Group I, Group II & IIA, Group IV and VAO bilingual study tracks.',
+        description: 'Group I, Group II & IIA, Group IV and VAO structured study tracks.',
         to: '/courses/tnpsc',
       },
       {
@@ -102,11 +101,10 @@ export const en = {
   batches: {
     eyebrow: 'PROPOSED COHORT SCHEDULE (IST)',
     heading: 'Upcoming Batches',
-    subtitle: 'Filter planned study cohorts by examination track, learning mode and instruction medium. All timings follow Indian Standard Time (IST).',
+    subtitle: 'Filter planned study cohorts by examination track and learning mode. All timings follow Indian Standard Time (IST).',
     filters: {
       exam: 'Examination',
       mode: 'Learning Mode',
-      language: 'Language',
       all: 'All',
     },
     columns: {
@@ -115,7 +113,7 @@ export const en = {
       timing: 'Batch Timing',
       duration: 'Duration',
       mode: 'Mode',
-      language: 'Language',
+      language: 'Medium',
       status: 'Status',
       action: 'Enquiry',
     },

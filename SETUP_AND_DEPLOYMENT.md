@@ -3,8 +3,7 @@
 ## Architecture Overview
 
 - **Frontend:** React 19 + Vite + TypeScript (strict) + Tailwind CSS v4 + Motion + React Hook Form + Zod
-- **Backend API:** Express 5 + Node.js built-in SQLite (`node:sqlite` `DatabaseSync`)
-- **Bilingual Support:** English (default) & Tamil (`Noto Sans Tamil`)
+- **Backend API:** Express 5 + Node.js built-in SQLite (`node:sqlite` `DatabaseSync`), mounted automatically in Vite (`dev` & `preview`) and standalone via `server/index.ts`
 - **Integrity Controls:** Preview vs Production publication mode (`website_settings`), hidden unconfirmed contact slots, verification gates for Faculty/Results/Testimonials, automatic IST filtering of past batches.
 
 ## Local Development
@@ -17,10 +16,11 @@
    ```bash
    npm install
    ```
-3. Run both the Express API (`http://localhost:4000`) and Vite dev server (`http://localhost:5173`):
+3. Run the Vite application (includes the embedded Express + SQLite API at `/api/*` on `http://localhost:5173`):
    ```bash
    npm run dev
    ```
+   *(Or preview the production build locally with embedded API via `npm run build && npm run preview` on `http://localhost:4173`.)*
 
 ## Verification Commands
 

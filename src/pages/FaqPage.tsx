@@ -6,11 +6,9 @@ import { PageMeta } from '@/components/seo/PageMeta';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { Accordion } from '@/components/common/Accordion';
 import { useSiteData } from '@/context/SiteContext';
-import { useLanguage } from '@/context/LanguageContext';
 
 export function FaqPage() {
   const { data } = useSiteData();
-  const { pick } = useLanguage();
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
 
@@ -93,9 +91,9 @@ export function FaqPage() {
           <Accordion
             items={filtered.map((f) => ({
               id: String(f.id),
-              title: pick(f.question, f.questionTa),
+              title: f.question,
               subtitle: f.category,
-              body: <p>{pick(f.answer, f.answerTa)}</p>,
+              body: <p>{f.answer}</p>,
             }))}
           />
 

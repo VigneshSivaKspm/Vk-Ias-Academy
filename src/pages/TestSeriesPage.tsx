@@ -35,7 +35,7 @@ export function TestSeriesPage() {
     <MainLayout>
       <PageMeta
         title="Test Series & Answer Writing Evaluation | VK IAS ACADEMY"
-        description="Structured UPSC Prelims & Mains Test Series and TNPSC bilingual mock test cycles with qualitative rubric evaluation."
+        description="Structured UPSC Prelims & Mains Test Series and TNPSC mock test cycles with qualitative rubric evaluation."
         canonicalPath="/test-series"
       />
 

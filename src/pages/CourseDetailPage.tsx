@@ -17,7 +17,6 @@ import { PageMeta } from '@/components/seo/PageMeta';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { Accordion } from '@/components/common/Accordion';
 import { CourseCard } from '@/components/courses/CourseCard';
-import { useLanguage } from '@/context/LanguageContext';
 
 const SECTION_LINKS = [
   { id: 'overview', label: 'Overview' },
@@ -31,7 +30,6 @@ const SECTION_LINKS = [
 
 export function CourseDetailPage() {
   const { category, slug } = useParams<{ category: string; slug: string }>();
-  const { pick } = useLanguage();
 
   const [course, setCourse] = useState<Course | null>(null);
   const [batches, setBatches] = useState<Batch[]>([]);
@@ -180,10 +178,10 @@ export function CourseDetailPage() {
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold leading-tight text-white">
-                {pick(course.title, course.titleTa)}
+                {course.title}
               </h1>
               <p className="text-base sm:text-lg leading-relaxed text-slate-300 max-w-3xl">
-                {pick(course.shortDescription, course.shortDescriptionTa)}
+                {course.shortDescription}
               </p>
 
               <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-3 border-t border-white/15 text-xs">

@@ -20,7 +20,6 @@ export function CoursesPage({ presetCategory }: CoursesPageProps) {
   const categoryParam = presetCategory || searchParams.get('category') || 'all';
   const examParam = searchParams.get('exam') || 'All';
   const modeParam = searchParams.get('mode') || 'All';
-  const langParam = searchParams.get('language') || 'All';
   const upcomingOnly = searchParams.get('upcoming') === 'true';
   const sortParam = searchParams.get('sort') || 'recommended';
   const pageParam = Math.max(1, Number(searchParams.get('page')) || 1);
@@ -41,7 +40,6 @@ export function CoursesPage({ presetCategory }: CoursesPageProps) {
       if (categoryParam && categoryParam !== 'all') qs.set('category', categoryParam);
       if (examParam !== 'All') qs.set('exam', examParam);
       if (modeParam !== 'All') qs.set('mode', modeParam);
-      if (langParam !== 'All') qs.set('language', langParam);
       if (upcomingOnly) qs.set('upcomingOnly', 'true');
       qs.set('sort', sortParam);
       qs.set('page', String(pageParam));
@@ -76,7 +74,7 @@ export function CoursesPage({ presetCategory }: CoursesPageProps) {
       active = false;
       controller.abort();
     };
-  }, [searchQuery, categoryParam, examParam, modeParam, langParam, upcomingOnly, sortParam, pageParam]);
+  }, [searchQuery, categoryParam, examParam, modeParam, upcomingOnly, sortParam, pageParam]);
 
   const updateFilter = (key: string, value: string) => {
     setLoading(true);
@@ -111,7 +109,7 @@ export function CoursesPage({ presetCategory }: CoursesPageProps) {
     tnpsc: {
       title: 'TNPSC State Services Programmes',
       subtitle:
-        'Comprehensive Group I, Group II & IIA, and Group IV / VAO curricula with Samacheer depth and bilingual English-Tamil support.',
+        'Comprehensive Group I, Group II & IIA, and Group IV / VAO curricula with Samacheer depth and structured English-medium preparation.',
     },
     online: {
       title: 'Online, Evening & Weekend Programmes',
@@ -213,7 +211,7 @@ export function CoursesPage({ presetCategory }: CoursesPageProps) {
                 </div>
               </form>
 
-              <div className="lg:col-span-2">
+              <div className="lg:col-span-3">
                 <label
                   htmlFor="filter-exam"
                   className="block text-[11px] font-bold uppercase tracking-wider text-[#475569]"
@@ -233,7 +231,7 @@ export function CoursesPage({ presetCategory }: CoursesPageProps) {
                 </select>
               </div>
 
-              <div className="lg:col-span-2">
+              <div className="lg:col-span-3">
                 <label
                   htmlFor="filter-mode"
                   className="block text-[11px] font-bold uppercase tracking-wider text-[#475569]"
@@ -252,26 +250,6 @@ export function CoursesPage({ presetCategory }: CoursesPageProps) {
                   <option value="Evening">Evening</option>
                   <option value="Weekend">Weekend</option>
                   <option value="Recorded">Recorded</option>
-                </select>
-              </div>
-
-              <div className="lg:col-span-2">
-                <label
-                  htmlFor="filter-lang"
-                  className="block text-[11px] font-bold uppercase tracking-wider text-[#475569]"
-                >
-                  Language
-                </label>
-                <select
-                  id="filter-lang"
-                  value={langParam}
-                  onChange={(e) => updateFilter('language', e.target.value)}
-                  className="mt-1 block w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F172A]"
-                >
-                  <option value="All">All Languages</option>
-                  <option value="English">English</option>
-                  <option value="Tamil">Tamil</option>
-                  <option value="Bilingual">Bilingual</option>
                 </select>
               </div>
 
@@ -312,7 +290,7 @@ export function CoursesPage({ presetCategory }: CoursesPageProps) {
                 </span>
               </div>
 
-              {(searchQuery || examParam !== 'All' || modeParam !== 'All' || langParam !== 'All' || upcomingOnly) && (
+              {(searchQuery || examParam !== 'All' || modeParam !== 'All' || upcomingOnly) && (
                 <button
                   type="button"
                   onClick={resetFilters}

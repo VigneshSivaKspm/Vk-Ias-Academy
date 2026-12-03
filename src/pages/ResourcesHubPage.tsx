@@ -4,7 +4,6 @@ import { MainLayout } from '@/components/layout/MainLayout';
 import { PageMeta } from '@/components/seo/PageMeta';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { useSiteData } from '@/context/SiteContext';
-import { useLanguage } from '@/context/LanguageContext';
 
 interface ResourcesHubPageProps {
   mode: 'study-materials' | 'pyq' | 'free-resources';
@@ -12,7 +11,6 @@ interface ResourcesHubPageProps {
 
 export function ResourcesHubPage({ mode }: ResourcesHubPageProps) {
   const { data } = useSiteData();
-  const { pick } = useLanguage();
   const [examFilter, setExamFilter] = useState('All');
   const [previewId, setPreviewId] = useState<number | null>(null);
 
@@ -121,7 +119,7 @@ export function ResourcesHubPage({ mode }: ResourcesHubPageProps) {
                         <span className="text-[#64748B]">· Updated {resItem.publishedDate}</span>
                       </div>
                       <h2 className="text-xl font-bold text-[#0B1930]">
-                        {pick(resItem.title, resItem.titleTa)}
+                        {resItem.title}
                       </h2>
                       <p className="text-sm text-[#475569] leading-relaxed">{resItem.description}</p>
                       <p className="text-xs text-[#64748B]">

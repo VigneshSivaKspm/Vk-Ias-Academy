@@ -9,7 +9,7 @@ interface CourseCardProps {
 }
 
 export function CourseCard({ course, nextBatch }: CourseCardProps) {
-  const { t, pick } = useLanguage();
+  const { t } = useLanguage();
   const detailPath = `/courses/${course.categorySlug}/${course.slug}`;
 
   return (
@@ -39,11 +39,11 @@ export function CourseCard({ course, nextBatch }: CourseCardProps) {
         </div>
         <h3 className="text-lg font-bold leading-snug text-[#0B1930]">
           <Link to={detailPath} className="hover:text-[#142C4C] hover:underline decoration-[#C6A15B] underline-offset-4">
-            {pick(course.title, course.titleTa)}
+            {course.title}
           </Link>
         </h3>
         <p className="mt-2.5 text-sm leading-relaxed text-[#475569] line-clamp-3">
-          {pick(course.shortDescription, course.shortDescriptionTa)}
+          {course.shortDescription}
         </p>
 
         <dl className="mt-5 grid grid-cols-2 gap-y-2.5 gap-x-3 border-t border-[#E2E8F0] pt-4 text-xs text-[#334155]">
