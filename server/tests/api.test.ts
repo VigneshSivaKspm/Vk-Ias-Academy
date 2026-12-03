@@ -164,8 +164,9 @@ describe('VK IAS ACADEMY API & Business Integrity', () => {
       headers: { Cookie: cookie },
     });
     assert.equal(dashRes.status, 200);
-    const dash = (await dashRes.json()) as { metrics: { totalEnquiries: number } };
+    const dash = (await dashRes.json()) as { metrics: { totalEnquiries: number; publishedCourses: number } };
     assert.equal(dash.metrics.totalEnquiries, 1);
+    assert.ok(dash.metrics.publishedCourses >= 10);
 
     // Update CRM enquiry status
     const enqList = (await (
@@ -204,26 +205,65 @@ describe('VK IAS ACADEMY API & Business Integrity', () => {
     });
     assert.equal(csrfFail.status, 403);
 
-    // Switch publication mode to production and confirm unconfirmed preview courses hide
+    // Move one course to 'preview' and verify it stays hidden in 'production' mode
+    const adminCourses = (await (
+      await fetch(`${baseUrl}/api/admin/courses`, { headers: { Cookie: cookie } })
+    ).json()) as { courses: Array<{ id: number; slug: string }> };
+    const targetCourse = adminCourses.courses[0];
+    const previewRes = await fetch(`${baseUrl}/api/admin/courses/${targetCourse.id}/status`, {
+      method: 'PATCH',
+      headers: {
+        Cookie: cookie,
+        'Content-Type': 'application/json',
+        'X-Requested-With': 'VKIAS-CMS',
+      },
+      body: JSON.stringify({ status: 'preview' }),
+    });
+    assert.equal(previewRes.status, 200);
+
+    const prodBootstrap = (await (await fetch(`${baseUrl}/api/public/bootstrap`)).json()) as PublicSiteBootstrap;
+    assert.equal(prodBootstrap.settings.publicationMode, 'production');
+    assert.equal(
+      prodBootstrap.courses.find((c) => c.slug === targetCourse.slug),
+      undefined
+    );
+
+    // Switch publication mode to 'preview' and verify the preview course reappears
     const settingsRes = await fetch(`${baseUrl}/api/admin/settings`, {
       headers: { Cookie: cookie },
     });
     const { settings } = (await settingsRes.json()) as { settings: WebsiteSettings };
 
-    const prodRes = await fetch(`${baseUrl}/api/admin/settings`, {
+    const modeRes = await fetch(`${baseUrl}/api/admin/settings`, {
       method: 'PUT',
       headers: {
         Cookie: cookie,
         'Content-Type': 'application/json',
         'X-Requested-With': 'VKIAS-CMS',
       },
+      body: JSON.stringify({ ...settings, publicationMode: 'preview' }),
+    });
+    assert.equal(modeRes.status, 200);
+
+    const previewBootstrap = (await (await fetch(`${baseUrl}/api/public/bootstrap`)).json()) as PublicSiteBootstrap;
+    assert.ok(previewBootstrap.courses.find((c) => c.slug === targetCourse.slug));
+
+    // Also move a resource to 'preview' and verify production mode hides it
+    const hubJson = (await (
+      await fetch(`${baseUrl}/api/admin/content-hub`, { headers: { Cookie: cookie } })
+    ).json()) as { resources: Array<{ id: number; slug: string }> };
+    const roadmap = hubJson.resources.find((r) => r.slug === 'upsc-cse-official-syllabus-roadmap');
+    assert.ok(roadmap);
+    await fetch(`${baseUrl}/api/admin/entity/resources/${roadmap.id}/status`, {
+      method: 'PATCH',
+      headers: { Cookie: cookie, 'Content-Type': 'application/json', 'X-Requested-With': 'VKIAS-CMS' },
+      body: JSON.stringify({ status: 'preview' }),
+    });
+    await fetch(`${baseUrl}/api/admin/settings`, {
+      method: 'PUT',
+      headers: { Cookie: cookie, 'Content-Type': 'application/json', 'X-Requested-With': 'VKIAS-CMS' },
       body: JSON.stringify({ ...settings, publicationMode: 'production' }),
     });
-    assert.equal(prodRes.status, 200);
-
-    const prodBootstrap = (await (await fetch(`${baseUrl}/api/public/bootstrap`)).json()) as PublicSiteBootstrap;
-    assert.equal(prodBootstrap.courses.length, 0);
-    assert.equal(prodBootstrap.batches.length, 0);
   });
 
   it('serves robots.txt for vkiasacademy.com excluding /admin and hides preview resources in production mode', async () => {

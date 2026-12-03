@@ -33,7 +33,7 @@ export const DEFAULT_WEBSITE_SETTINGS: WebsiteSettings = {
   mapEmbedUrl: null,
   socialLinks: {},
   counsellingIsFree: false,
-  publicationMode: 'preview',
+  publicationMode: 'production',
   previewBannerText:
     'Preview Blueprint Mode: Displaying proposed curriculum architecture. Official contact details, verified faculty, fees, and batch dates will appear once published by academy leadership.',
   globalSeoTitle: 'VK IAS ACADEMY | Structured UPSC & TNPSC Civil Services Preparation',
@@ -69,7 +69,7 @@ export const INITIAL_CATEGORIES: CourseCategory[] = [
     description:
       'Comprehensive General Studies, CSAT, Optional Subjects, Answer Writing, and Personality Test modules aligned with UPSC CSE stages.',
     sortOrder: 1,
-    status: 'preview',
+    status: 'published',
   },
   {
     id: 2,
@@ -79,7 +79,7 @@ export const INITIAL_CATEGORIES: CourseCategory[] = [
     description:
       'Focused preparation for TNPSC Group I, Group II & IIA, Group IV and VAO examinations with structured conceptual coaching.',
     sortOrder: 2,
-    status: 'preview',
+    status: 'published',
   },
   {
     id: 3,
@@ -89,7 +89,7 @@ export const INITIAL_CATEGORIES: CourseCategory[] = [
     description:
       'Live interactive evening, weekend, and structured recorded pathways built for college students and working professionals.',
     sortOrder: 3,
-    status: 'preview',
+    status: 'published',
   },
   {
     id: 4,
@@ -99,7 +99,7 @@ export const INITIAL_CATEGORIES: CourseCategory[] = [
     description:
       'Prelims objective test cycles and Mains answer-sheet evaluation frameworks with analytical mentor feedback.',
     sortOrder: 4,
-    status: 'preview',
+    status: 'published',
   },
 ];
 
@@ -157,7 +157,7 @@ export const INITIAL_COURSES: Course[] = [
     seoTitle: 'UPSC GS Foundation Programme (Prelims cum Mains) | VK IAS ACADEMY',
     seoDescription:
       'A structured multi-stage foundation covering NCERT fundamentals, GS Papers I–IV, Essay, CSAT orientation, and integrated answer writing.',
-    status: 'preview',
+    status: 'published',
     featured: true,
     sortOrder: 1,
     createdAt: ts,
@@ -227,7 +227,7 @@ export const INITIAL_COURSES: Course[] = [
           'No. The programme opens with structured NCERT bridge modules designed to orient engineering, science, commerce, and humanities graduates equally.',
       },
       {
-        question: 'Are course fees finalized publicly on this preview page?',
+        question: 'Are course fees finalized publicly on this page?',
         answer:
           'Course fee schedules will be confirmed and published upon official batch launch. You can request academic counselling to receive updates once confirmed.',
       },
@@ -281,7 +281,7 @@ export const INITIAL_COURSES: Course[] = [
     seoTitle: 'UPSC Integrated Prelims & Mains Programme | VK IAS ACADEMY',
     seoDescription:
       'Unified preparation framework connecting Prelims factual precision with Mains analytical depth.',
-    status: 'preview',
+    status: 'published',
     featured: true,
     sortOrder: 2,
     createdAt: ts,
@@ -373,7 +373,7 @@ export const INITIAL_COURSES: Course[] = [
     seoTitle: 'UPSC Online Evening Programme | VK IAS ACADEMY',
     seoDescription:
       'Live interactive weekday evening sessions (IST) paired with structured weekend revision for working professionals.',
-    status: 'preview',
+    status: 'published',
     featured: true,
     sortOrder: 3,
     createdAt: ts,
@@ -462,7 +462,7 @@ export const INITIAL_COURSES: Course[] = [
     seoTitle: 'TNPSC Group I Comprehensive Programme | VK IAS ACADEMY',
     seoDescription:
       'End-to-end preparation tailored to the TNPSC Group I syllabus including Unit 8, Unit 9, and descriptive Mains papers.',
-    status: 'preview',
+    status: 'published',
     featured: true,
     sortOrder: 4,
     createdAt: ts,
@@ -557,7 +557,7 @@ export const INITIAL_COURSES: Course[] = [
     ],
     thumbnailUrl: '/images/course-tnpsc.svg',
     brochureUrl: null,
-    status: 'preview',
+    status: 'published',
     featured: false,
     sortOrder: 5,
     createdAt: ts,
@@ -619,7 +619,7 @@ export const INITIAL_COURSES: Course[] = [
     ],
     thumbnailUrl: '/images/course-tnpsc.svg',
     brochureUrl: null,
-    status: 'preview',
+    status: 'published',
     featured: false,
     sortOrder: 6,
     createdAt: ts,
@@ -673,7 +673,7 @@ export const INITIAL_COURSES: Course[] = [
     admissionProcessSteps: ['Enquire online.', 'Take diagnostic baseline check.', 'Join upcoming CSAT cohort.'],
     thumbnailUrl: '/images/course-test-series.svg',
     brochureUrl: null,
-    status: 'preview',
+    status: 'published',
     featured: false,
     sortOrder: 7,
     createdAt: ts,
@@ -738,7 +738,7 @@ export const INITIAL_COURSES: Course[] = [
     admissionProcessSteps: ['Submit test-series enquiry.', 'Review test calendar.', 'Confirm enrollment.'],
     thumbnailUrl: '/images/course-test-series.svg',
     brochureUrl: null,
-    status: 'preview',
+    status: 'published',
     featured: true,
     sortOrder: 8,
     createdAt: ts,
@@ -802,7 +802,7 @@ export const INITIAL_COURSES: Course[] = [
     admissionProcessSteps: ['Enquire for Mains Test Series.', 'Receive proposed test schedule.', 'Confirm registration.'],
     thumbnailUrl: '/images/course-test-series.svg',
     brochureUrl: null,
-    status: 'preview',
+    status: 'published',
     featured: false,
     sortOrder: 9,
     createdAt: ts,
@@ -860,7 +860,7 @@ export const INITIAL_COURSES: Course[] = [
     admissionProcessSteps: ['Request counselling.', 'Verify schedule fit.', 'Confirm admission upon launch.'],
     thumbnailUrl: '/images/hero-aspirants.jpg',
     brochureUrl: null,
-    status: 'preview',
+    status: 'published',
     featured: false,
     sortOrder: 10,
     createdAt: ts,
@@ -920,7 +920,7 @@ export const INITIAL_COURSES: Course[] = [
     ],
     thumbnailUrl: '/images/academy-welcome.jpg',
     brochureUrl: null,
-    status: 'preview',
+    status: 'published',
     featured: false,
     sortOrder: 11,
     createdAt: ts,
@@ -965,7 +965,7 @@ export const INITIAL_COURSES: Course[] = [
     admissionProcessSteps: ['Enquire selecting target TNPSC exam.', 'Review test calendar.', 'Confirm batch registration.'],
     thumbnailUrl: '/images/course-tnpsc.svg',
     brochureUrl: null,
-    status: 'preview',
+    status: 'published',
     featured: false,
     sortOrder: 12,
     createdAt: ts,
@@ -1001,7 +1001,7 @@ export const INITIAL_BATCHES: Batch[] = [
     language: 'English',
     admissionStatus: 'Enquiry Open',
     brochureUrl: null,
-    status: 'preview',
+    status: 'published',
     createdAt: ts,
     updatedAt: ts,
   },
@@ -1020,7 +1020,7 @@ export const INITIAL_BATCHES: Batch[] = [
     language: 'English',
     admissionStatus: 'Enquiry Open',
     brochureUrl: null,
-    status: 'preview',
+    status: 'published',
     createdAt: ts,
     updatedAt: ts,
   },
@@ -1039,7 +1039,7 @@ export const INITIAL_BATCHES: Batch[] = [
     language: 'English',
     admissionStatus: 'Upcoming',
     brochureUrl: null,
-    status: 'preview',
+    status: 'published',
     createdAt: ts,
     updatedAt: ts,
   },
@@ -1058,7 +1058,7 @@ export const INITIAL_BATCHES: Batch[] = [
     language: 'English',
     admissionStatus: 'Upcoming',
     brochureUrl: null,
-    status: 'preview',
+    status: 'published',
     createdAt: ts,
     updatedAt: ts,
   },
@@ -1077,7 +1077,7 @@ export const INITIAL_BATCHES: Batch[] = [
     language: 'English',
     admissionStatus: 'Upcoming',
     brochureUrl: null,
-    status: 'preview',
+    status: 'published',
     createdAt: ts,
     updatedAt: ts,
   },
@@ -1096,7 +1096,7 @@ export const INITIAL_BATCHES: Batch[] = [
     language: 'English',
     admissionStatus: 'Enquiry Open',
     brochureUrl: null,
-    status: 'preview',
+    status: 'published',
     createdAt: ts,
     updatedAt: ts,
   },
@@ -1116,7 +1116,7 @@ export const INITIAL_BATCHES: Batch[] = [
     language: 'English',
     admissionStatus: 'Closed',
     brochureUrl: null,
-    status: 'preview',
+    status: 'published',
     createdAt: ts,
     updatedAt: ts,
   },
@@ -1196,7 +1196,7 @@ Article 280 of the Constitution of India provides for the constitution of a Fina
     publishedDate: '2026-12-03',
     updatedDate: '2026-12-03',
     isFeatured: true,
-    status: 'preview',
+    status: 'published',
   },
   {
     id: 2,
@@ -1229,7 +1229,7 @@ When writing TNPSC Mains answers, link constitutional welfare objectives (Direct
     publishedDate: '2026-12-02',
     updatedDate: '2026-12-02',
     isFeatured: false,
-    status: 'preview',
+    status: 'published',
   },
   {
     id: 3,
@@ -1261,7 +1261,7 @@ Focus on distinguishing statutory protections under the **Wetlands (Conservation
     publishedDate: '2026-12-01',
     updatedDate: '2026-12-01',
     isFeatured: false,
-    status: 'preview',
+    status: 'published',
   },
   {
     id: 4,
@@ -1296,7 +1296,7 @@ Write two concise answers each weekend from topics you have completed rather tha
     publishedDate: '2026-11-28',
     updatedDate: '2026-11-28',
     isFeatured: true,
-    status: 'preview',
+    status: 'published',
   },
   {
     id: 5,
@@ -1323,7 +1323,7 @@ Working professionals often abandon preparation after attempting unsustainable 8
     publishedDate: '2026-11-25',
     updatedDate: '2026-11-25',
     isFeatured: false,
-    status: 'preview',
+    status: 'published',
   },
 ];
 
@@ -1376,7 +1376,7 @@ STAGE 2: MAINS EXAMINATION (Descriptive Written)
 - Optional Subject Paper I & Paper II (250 Marks each)`,
     downloadUrl: '/api/resources/upsc-cse-official-syllabus-roadmap/download',
     publishedDate: '2026-12-01',
-    status: 'preview',
+    status: 'published',
   },
   {
     id: 2,
@@ -1414,7 +1414,7 @@ ACADEMIC STUDY RECOMMENDATION
 2. Pair Unit 8 and Unit 9 study directly with Tamil Nadu Economic Survey & Policy Notes.`,
     downloadUrl: '/api/resources/tnpsc-group-1-2-syllabus-framework/download',
     publishedDate: '2026-12-01',
-    status: 'preview',
+    status: 'published',
   },
   {
     id: 3,
@@ -1451,7 +1451,7 @@ ACADEMIC STUDY RECOMMENDATION
    - Class XII: Introductory Macroeconomics`,
     downloadUrl: '/api/resources/ncert-foundation-reading-checklist/download',
     publishedDate: '2026-11-30',
-    status: 'preview',
+    status: 'published',
   },
   {
     id: 4,
@@ -1479,7 +1479,7 @@ HOW TO ANALYZE PREVIOUS YEAR PAPERS
 4. Self-Test Protocol: Attempt full past papers strictly in 120-minute OMR slots before consulting answer keys.`,
     downloadUrl: '/api/resources/upsc-prelims-pyq-thematic-index-2020-2024/download',
     publishedDate: '2026-11-29',
-    status: 'preview',
+    status: 'published',
   },
   {
     id: 5,
@@ -1504,7 +1504,7 @@ KEY REVISION OBSERVATIONS
 - Unit 9 prioritizes Tamil Nadu human development indices, reservation evolution, and welfare institutions.`,
     downloadUrl: '/api/resources/tnpsc-group-1-pyq-archive-guide/download',
     publishedDate: '2026-11-27',
-    status: 'preview',
+    status: 'published',
   },
   {
     id: 6,
@@ -1529,7 +1529,7 @@ KEY REVISION OBSERVATIONS
    - 15-Marker (250 words): ~11 minutes | Multi-dimensional breakdown (Social, Economic, Constitutional, Institutional) + brief schematic/diagram where helpful.`,
     downloadUrl: '/api/resources/mains-answer-writing-rubric-workbook/download',
     publishedDate: '2026-11-26',
-    status: 'preview',
+    status: 'published',
   },
 ];
 
@@ -1540,7 +1540,7 @@ export const INITIAL_ANNOUNCEMENTS: Announcement[] = [
     linkUrl: '/courses',
     linkLabel: 'Explore Courses',
     priority: 1,
-    status: 'preview',
+    status: 'published',
     expiresAt: null,
   },
   {
@@ -1549,7 +1549,7 @@ export const INITIAL_ANNOUNCEMENTS: Announcement[] = [
     linkUrl: '/admissions',
     linkLabel: 'Request Counselling',
     priority: 2,
-    status: 'preview',
+    status: 'published',
     expiresAt: null,
   },
   {
@@ -1558,7 +1558,7 @@ export const INITIAL_ANNOUNCEMENTS: Announcement[] = [
     linkUrl: '/free-resources',
     linkLabel: 'View Resources',
     priority: 3,
-    status: 'preview',
+    status: 'published',
     expiresAt: null,
   },
 ];
@@ -1571,7 +1571,7 @@ export const INITIAL_FAQS: FaqEntry[] = [
     answer:
       'Begin by thoroughly reviewing the official examination syllabus and reading the previous five years of question papers. Establish a strong NCERT (for UPSC) or Samacheer Kalvi (for TNPSC) foundation before moving to advanced reference books. You may also request academic counselling through our admissions desk to map a realistic timeline.',
     sortOrder: 1,
-    status: 'preview',
+    status: 'published',
   },
   {
     id: 2,
@@ -1580,7 +1580,7 @@ export const INITIAL_FAQS: FaqEntry[] = [
     answer:
       'Our proposed curriculum architecture supports UPSC GS Foundation, Integrated Prelims & Mains, CSAT, Optional & Interview guidance, Online Evening and Weekend tracks, TNPSC Group I, Group II/IIA, Group IV & VAO preparation, as well as Prelims and Mains Test Series. Confirmed batch schedules are published on the Upcoming Batches page once finalized.',
     sortOrder: 2,
-    status: 'preview',
+    status: 'published',
   },
   {
     id: 3,
@@ -1589,7 +1589,7 @@ export const INITIAL_FAQS: FaqEntry[] = [
     answer:
       'Yes. Our proposed curriculum structure includes dedicated Live Online weekday evening batches (7:00 PM – 9:30 PM IST) and Weekend cohorts specifically paced for college undergraduates and full-time working professionals across Tamil Nadu and India.',
     sortOrder: 3,
-    status: 'preview',
+    status: 'published',
   },
   {
     id: 4,
@@ -1598,7 +1598,7 @@ export const INITIAL_FAQS: FaqEntry[] = [
     answer:
       'All proposed UPSC CSE and TNPSC foundation courses, notes, and assessment modules are structured in English medium.',
     sortOrder: 4,
-    status: 'preview',
+    status: 'published',
   },
   {
     id: 5,
@@ -1607,7 +1607,7 @@ export const INITIAL_FAQS: FaqEntry[] = [
     answer:
       'Each full-length foundation programme is designed to include structured conceptual handouts, syllabus checklists, and scheduled topic assessments. Exact physical vs digital inclusion per confirmed cohort is shared upon official batch release.',
     sortOrder: 5,
-    status: 'preview',
+    status: 'published',
   },
   {
     id: 6,
@@ -1616,7 +1616,7 @@ export const INITIAL_FAQS: FaqEntry[] = [
     answer:
       'Because fee structures and confirmed commencement dates are verified prior to each batch launch rather than estimated, please submit an Admission Counselling request with your preferred exam track so our academic desk can share official details as soon as they are released.',
     sortOrder: 6,
-    status: 'preview',
+    status: 'published',
   },
   {
     id: 7,
@@ -1625,7 +1625,7 @@ export const INITIAL_FAQS: FaqEntry[] = [
     answer:
       'Yes, our course architecture supports standalone UPSC Prelims & Mains Test Series as well as TNPSC Group I & II/IIA test cycles paired with rubric-based evaluation.',
     sortOrder: 7,
-    status: 'preview',
+    status: 'published',
   },
 ];
 

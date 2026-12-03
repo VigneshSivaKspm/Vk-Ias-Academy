@@ -156,26 +156,6 @@ export function Header() {
           </div>
         </div>
 
-        {/* Preview Transparency Notice (Only shown when in preview mode) */}
-        {settings?.publicationMode === 'preview' && (
-          <div className="border-b border-[#C6A15B]/30 bg-[#F7F5EF] text-[#0B1930]">
-            <div className="container-academy flex items-center justify-between gap-3 py-1.5 text-[11.5px]">
-              <p className="font-medium text-[#142C4C] leading-snug">
-                <span className="inline-block mr-2 rounded bg-[#0B1930] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#C6A15B]">
-                  Preview Blueprint
-                </span>
-                {settings.previewBannerText}
-              </p>
-              <Link
-                to="/admin"
-                className="shrink-0 font-semibold text-[#0B1930] underline decoration-[#C6A15B] underline-offset-2 hover:text-[#142C4C]"
-              >
-                Configure
-              </Link>
-            </div>
-          </div>
-        )}
-
         {/* Level 2: Main Navigation */}
         <div className="container-academy flex h-18 items-center justify-between gap-4">
           <BrandLogo variant="dark" />

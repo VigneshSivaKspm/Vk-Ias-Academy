@@ -44,7 +44,7 @@ export function seedDatabase(db: DatabaseSync): void {
 
   if (settingsExists === 0) {
     const defaultMode =
-      process.env.DEFAULT_PUBLICATION_MODE === 'production' ? 'production' : 'preview';
+      process.env.DEFAULT_PUBLICATION_MODE === 'preview' ? 'preview' : 'production';
 
     db.prepare(`
       INSERT INTO website_settings (
@@ -86,6 +86,25 @@ export function seedDatabase(db: DatabaseSync): void {
     db.prepare(`UPDATE batches SET language = 'English'`).run();
     db.prepare(`UPDATE announcements SET title_ta = ''`).run();
     db.prepare(`UPDATE faqs SET question_ta = '', answer_ta = ''`).run();
+
+    // One-time migration for existing pre-launch databases to live production mode
+    const userVersion = (db.prepare('PRAGMA user_version').get() as { user_version: number }).user_version;
+    if (userVersion < 1) {
+      db.prepare(`UPDATE website_settings SET publication_mode = 'production' WHERE id = 1`).run();
+      for (const tbl of [
+        'course_categories',
+        'courses',
+        'batches',
+        'test_series',
+        'articles',
+        'resources',
+        'announcements',
+        'faqs',
+      ]) {
+        db.prepare(`UPDATE ${tbl} SET status = 'published' WHERE status = 'preview'`).run();
+      }
+      db.exec('PRAGMA user_version = 1;');
+    }
     return;
   }
 
@@ -187,7 +206,7 @@ export function seedDatabase(db: DatabaseSync): void {
 
   const insertTs = db.prepare(`
     INSERT INTO test_series (slug, title, exam_track, tests_count_label, mode, evaluation_summary, schedule_summary, status)
-    VALUES (?, ?, ?, ?, ?, ?, ?, 'preview')
+    VALUES (?, ?, ?, ?, ?, ?, ?, 'published')
   `);
   for (const ts of INITIAL_TEST_SERIES) {
     insertTs.run(
@@ -275,4 +294,5 @@ export function seedDatabase(db: DatabaseSync): void {
   for (const m of INITIAL_MEDIA) {
     insertMedia.run(m.title, m.url, m.altText, m.category, m.mimeType);
   }
+  db.exec('PRAGMA user_version = 1;');
 }
