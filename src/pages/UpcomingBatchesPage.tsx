@@ -27,6 +27,10 @@ export function UpcomingBatchesPage() {
         title="Upcoming Batches (IST) | VK IAS ACADEMY"
         description="View proposed upcoming UPSC CSE and TNPSC study cohorts at VK IAS ACADEMY with Indian Standard Time schedules."
         canonicalPath="/upcoming-batches"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Upcoming Batches', path: '/upcoming-batches' },
+        ]}
       />
 
       <section className="bg-[#F7F5EF] border-b border-[#E2E8F0] py-12 lg:py-16">

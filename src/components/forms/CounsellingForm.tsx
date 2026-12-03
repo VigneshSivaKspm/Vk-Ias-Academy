@@ -5,6 +5,7 @@ import { CheckCircle2, AlertCircle, Loader2, ArrowRight } from 'lucide-react';
 import { enquirySubmissionSchema, type EnquirySubmissionInput } from '@shared/validation';
 import { useSiteData } from '@/context/SiteContext';
 import { useLanguage } from '@/context/LanguageContext';
+import { apiUrl, isLiveApiAvailable } from '@/lib/apiClient';
 
 const TAMIL_NADU_DISTRICTS = [
   'Chennai',
@@ -84,8 +85,14 @@ export function CounsellingForm({
 
   const onSubmit = async (values: EnquirySubmissionInput) => {
     setServerError(null);
+    if (!isLiveApiAvailable()) {
+      setServerError(
+        'Enquiry persistence requires the backend API server (run via npm run dev, npm run start, or configure VITE_API_BASE_URL). Static preview mode cannot record enquiries.'
+      );
+      return;
+    }
     try {
-      const res = await fetch('/api/public/enquiries', {
+      const res = await fetch(apiUrl('/api/public/enquiries'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...values, sourcePage }),

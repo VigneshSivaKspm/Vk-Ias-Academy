@@ -15,6 +15,10 @@ export function AboutPage() {
         title="About Us | VK IAS ACADEMY"
         description="Learn about VK IAS ACADEMY's vision, mission, educational philosophy, academic discipline and student-centric preparation framework for UPSC & TNPSC."
         canonicalPath="/about"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'About Us', path: '/about' },
+        ]}
       />
 
       <section className="bg-[#F7F5EF] border-b border-[#E2E8F0] py-14 lg:py-20">

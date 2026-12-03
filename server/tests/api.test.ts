@@ -89,8 +89,14 @@ describe('VK IAS ACADEMY API & Business Integrity', () => {
     assert.ok(dlText.includes('UNION PUBLIC SERVICE COMMISSION') || dlText.includes('Union Public Service Commission'));
 
     const sitemap = await (await fetch(`${baseUrl}/sitemap.xml`)).text();
-    assert.ok(sitemap.includes('/courses/upsc/upsc-gs-foundation-programme'));
+    assert.ok(sitemap.includes('<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>'));
+    assert.ok(sitemap.includes('https://vkiasacademy.com/courses/upsc/upsc-gs-foundation-programme'));
     assert.ok(!sitemap.includes('/admin'));
+
+    const xslRes = await fetch(`${baseUrl}/sitemap.xsl`);
+    assert.equal(xslRes.status, 200);
+    const xslText = await xslRes.text();
+    assert.ok(xslText.includes('XML Sitemap Tree View'));
   });
 
   it('validates counselling enquiries, stores them cleanly, and guards duplicates', async () => {
@@ -220,9 +226,12 @@ describe('VK IAS ACADEMY API & Business Integrity', () => {
     assert.equal(prodBootstrap.batches.length, 0);
   });
 
-  it('serves robots.txt excluding /admin and hides preview resources in production mode', async () => {
+  it('serves robots.txt for vkiasacademy.com excluding /admin and hides preview resources in production mode', async () => {
     const robots = await (await fetch(`${baseUrl}/robots.txt`)).text();
     assert.ok(robots.includes('Disallow: /admin'));
+    assert.ok(robots.includes('Disallow: /api/'));
+    assert.ok(robots.includes('Host: https://vkiasacademy.com'));
+    assert.ok(robots.includes('Sitemap: https://vkiasacademy.com/sitemap.xml'));
 
     const dl = await fetch(`${baseUrl}/api/resources/upsc-cse-official-syllabus-roadmap/download`);
     assert.equal(dl.status, 404);

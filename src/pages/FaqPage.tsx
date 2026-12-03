@@ -38,6 +38,26 @@ export function FaqPage() {
         title="Frequently Asked Questions | VK IAS ACADEMY"
         description="Answers to common questions about UPSC CSE, TNPSC preparation, online classes, study materials and admissions at VK IAS ACADEMY."
         canonicalPath="/faq"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'FAQs', path: '/faq' },
+        ]}
+        structuredData={
+          faqs.length > 0
+            ? {
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: faqs.map((f) => ({
+                  '@type': 'Question',
+                  name: f.question,
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: f.answer,
+                  },
+                })),
+              }
+            : undefined
+        }
       />
 
       <section className="bg-[#F7F5EF] border-b border-[#E2E8F0] py-12 lg:py-16">

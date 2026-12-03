@@ -71,6 +71,10 @@ export function ArticlesPage({ kind }: { kind: 'current-affairs' | 'blog' }) {
         title={`${title} | VK IAS ACADEMY`}
         description={subtitle}
         canonicalPath={basePath}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: title, path: basePath },
+        ]}
       />
 
       <section className="bg-[#F7F5EF] border-b border-[#E2E8F0] py-12 lg:py-16">

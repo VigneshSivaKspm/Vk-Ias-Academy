@@ -19,6 +19,7 @@ import {
 import { PageMeta } from '@/components/seo/PageMeta';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { useSiteData } from '@/context/SiteContext';
+import { apiUrl, isLiveApiAvailable } from '@/lib/apiClient';
 import type {
   AcademicResource,
   Announcement,
@@ -92,7 +93,8 @@ const PUB_STATUSES: PublicationStatus[] = ['draft', 'preview', 'published', 'arc
 
 export function AdminPortalPage() {
   const { refresh: refreshPublicSite } = useSiteData();
-  const [authChecking, setAuthChecking] = useState(true);
+  const liveApi = isLiveApiAvailable();
+  const [authChecking, setAuthChecking] = useState(liveApi);
   const [user, setUser] = useState<AdminUser | null>(null);
 
   const [loginEmail, setLoginEmail] = useState('');
@@ -152,8 +154,9 @@ export function AdminPortalPage() {
   };
 
   useEffect(() => {
+    if (!liveApi) return;
     let active = true;
-    fetch('/api/admin/auth/me')
+    fetch(apiUrl('/api/admin/auth/me'))
       .then((res) => (res.ok ? res.json() : null))
       .then((json: { user: AdminUser } | null) => {
         if (active) setUser(json?.user ?? null);
@@ -167,17 +170,17 @@ export function AdminPortalPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [liveApi]);
 
   const loadAdminData = useCallback(async () => {
     try {
       const [dashRes, enqRes, crsRes, batRes, hubRes, setRes] = await Promise.all([
-        fetch('/api/admin/dashboard'),
-        fetch('/api/admin/enquiries'),
-        fetch('/api/admin/courses'),
-        fetch('/api/admin/batches'),
-        fetch('/api/admin/content-hub'),
-        fetch('/api/admin/settings'),
+        fetch(apiUrl('/api/admin/dashboard')),
+        fetch(apiUrl('/api/admin/enquiries')),
+        fetch(apiUrl('/api/admin/courses')),
+        fetch(apiUrl('/api/admin/batches')),
+        fetch(apiUrl('/api/admin/content-hub')),
+        fetch(apiUrl('/api/admin/settings')),
       ]);
       if (dashRes.ok) setDashboard((await dashRes.json()) as DashboardData);
       if (enqRes.ok) {
@@ -207,12 +210,12 @@ export function AdminPortalPage() {
     if (!user) return;
     let active = true;
     Promise.all([
-      fetch('/api/admin/dashboard').then((r) => (r.ok ? r.json() : null)),
-      fetch('/api/admin/enquiries').then((r) => (r.ok ? r.json() : null)),
-      fetch('/api/admin/courses').then((r) => (r.ok ? r.json() : null)),
-      fetch('/api/admin/batches').then((r) => (r.ok ? r.json() : null)),
-      fetch('/api/admin/content-hub').then((r) => (r.ok ? r.json() : null)),
-      fetch('/api/admin/settings').then((r) => (r.ok ? r.json() : null)),
+      fetch(apiUrl('/api/admin/dashboard')).then((r) => (r.ok ? r.json() : null)),
+      fetch(apiUrl('/api/admin/enquiries')).then((r) => (r.ok ? r.json() : null)),
+      fetch(apiUrl('/api/admin/courses')).then((r) => (r.ok ? r.json() : null)),
+      fetch(apiUrl('/api/admin/batches')).then((r) => (r.ok ? r.json() : null)),
+      fetch(apiUrl('/api/admin/content-hub')).then((r) => (r.ok ? r.json() : null)),
+      fetch(apiUrl('/api/admin/settings')).then((r) => (r.ok ? r.json() : null)),
     ])
       .then(([dash, enq, crs, bat, hub, setJson]) => {
         if (!active) return;
@@ -238,9 +241,15 @@ export function AdminPortalPage() {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError(null);
+    if (!liveApi) {
+      setLoginError(
+        'Admin CMS authentication requires the backend API server (run via npm run dev, npm run preview, or npm start).'
+      );
+      return;
+    }
     setLoginLoading(true);
     try {
-      const res = await fetch('/api/admin/auth/login', {
+      const res = await fetch(apiUrl('/api/admin/auth/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: loginEmail, password: loginPassword }),
@@ -260,7 +269,7 @@ export function AdminPortalPage() {
   };
 
   const handleLogout = async () => {
-    await fetch('/api/admin/auth/logout', { method: 'POST' });
+    await fetch(apiUrl('/api/admin/auth/logout'), { method: 'POST' });
     setUser(null);
   };
 
@@ -272,7 +281,7 @@ export function AdminPortalPage() {
   const handleSaveEnquiry = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingEnquiry) return;
-    const res = await fetch(`/api/admin/enquiries/${editingEnquiry.id}`, {
+    const res = await fetch(apiUrl(`/api/admin/enquiries/${editingEnquiry.id}`), {
       method: 'PATCH',
       headers: cmsHeaders,
       body: JSON.stringify({
@@ -294,7 +303,7 @@ export function AdminPortalPage() {
     endpoint: string,
     status: PublicationStatus
   ) => {
-    const res = await fetch(endpoint, {
+    const res = await fetch(apiUrl(endpoint), {
       method: 'PATCH',
       headers: cmsHeaders,
       body: JSON.stringify({ status }),
@@ -311,7 +320,7 @@ export function AdminPortalPage() {
 
   const handleCreateCourse = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await fetch('/api/admin/courses', {
+    const res = await fetch(apiUrl('/api/admin/courses'), {
       method: 'POST',
       headers: cmsHeaders,
       body: JSON.stringify({
@@ -333,7 +342,7 @@ export function AdminPortalPage() {
 
   const handleCreateBatch = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await fetch('/api/admin/batches', {
+    const res = await fetch(apiUrl('/api/admin/batches'), {
       method: 'POST',
       headers: cmsHeaders,
       body: JSON.stringify(newBatch),
@@ -352,7 +361,7 @@ export function AdminPortalPage() {
   const handleSaveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!settingsForm) return;
-    const res = await fetch('/api/admin/settings', {
+    const res = await fetch(apiUrl('/api/admin/settings'), {
       method: 'PUT',
       headers: cmsHeaders,
       body: JSON.stringify(settingsForm),
@@ -398,6 +407,13 @@ export function AdminPortalPage() {
               Academy CMS &amp; Enquiry CRM
             </div>
           </div>
+
+          {!liveApi && (
+            <div className="rounded-lg border border-[#C6A15B]/50 bg-[#F7F5EF] p-3 text-xs text-[#0B1930]">
+              Static build detected: start the application with <code>npm run dev</code>,{' '}
+              <code>npm run preview</code>, or <code>npm start</code> to sign in to the SQLite CMS.
+            </div>
+          )}
 
           {loginError && (
             <div role="alert" className="rounded-lg border border-[#DC2626]/30 bg-[#FEF2F2] p-3 text-xs text-[#991B1B]">
@@ -645,7 +661,7 @@ export function AdminPortalPage() {
                 </select>
               </div>
               <a
-                href="/api/admin/enquiries/export.csv"
+                href={apiUrl('/api/admin/enquiries/export.csv')}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B1930] px-4 py-2 text-xs font-semibold text-white"
               >
                 <Download className="h-3.5 w-3.5 text-[#C6A15B]" /> Export CSV

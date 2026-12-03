@@ -1,0 +1,25 @@
+# robots.txt for VK IAS ACADEMY (https://vkiasacademy.com)
+User-agent: *
+Allow: /
+
+# Exclude administrative, private, and backend endpoints from search indexing
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+# Explicit allow directives for core academic sections
+Allow: /courses
+Allow: /test-series
+Allow: /upcoming-batches
+Allow: /current-affairs
+Allow: /study-materials
+Allow: /previous-year-papers
+Allow: /free-resources
+Allow: /admissions
+Allow: /blog
+Allow: /about
+Allow: /contact
+Allow: /faq
+
+Host: https://vkiasacademy.com
+Sitemap: https://vkiasacademy.com/sitemap.xml

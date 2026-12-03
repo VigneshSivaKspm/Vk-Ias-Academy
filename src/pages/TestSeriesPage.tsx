@@ -6,26 +6,16 @@ import { PageMeta } from '@/components/seo/PageMeta';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { CourseCard } from '@/components/courses/CourseCard';
 import { useSiteData } from '@/context/SiteContext';
-
-interface TestSeriesItem {
-  id: number;
-  slug: string;
-  title: string;
-  exam_track: string;
-  tests_count_label: string;
-  mode: string;
-  evaluation_summary: string;
-  schedule_summary: string;
-}
+import { fetchTestSeriesList } from '@/lib/apiClient';
+import type { TestSeriesOverview } from '@shared/catalogData';
 
 export function TestSeriesPage() {
   const { data } = useSiteData();
-  const [seriesList, setSeriesList] = useState<TestSeriesItem[]>([]);
+  const [seriesList, setSeriesList] = useState<TestSeriesOverview[]>([]);
 
   useEffect(() => {
-    fetch('/api/public/test-series')
-      .then((r) => r.json())
-      .then((items: TestSeriesItem[]) => setSeriesList(items))
+    fetchTestSeriesList()
+      .then((items) => setSeriesList(items))
       .catch(() => setSeriesList([]));
   }, []);
 
@@ -37,6 +27,10 @@ export function TestSeriesPage() {
         title="Test Series & Answer Writing Evaluation | VK IAS ACADEMY"
         description="Structured UPSC Prelims & Mains Test Series and TNPSC mock test cycles with qualitative rubric evaluation."
         canonicalPath="/test-series"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Test Series', path: '/test-series' },
+        ]}
       />
 
       <section className="bg-[#F7F5EF] border-b border-[#E2E8F0] py-12 lg:py-16">

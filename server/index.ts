@@ -68,6 +68,7 @@ export function createApp() {
 
   // Serve built Vite SPA in production
   const distDir = path.resolve(process.cwd(), 'dist');
+  const distIndex = path.join(distDir, 'index.html');
   if (fs.existsSync(distDir)) {
     app.use(
       express.static(distDir, {
@@ -76,7 +77,19 @@ export function createApp() {
       })
     );
     app.get(/^\/(?!api\/).*/, (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
+      if (fs.existsSync(distIndex)) {
+        const html = fs
+          .readFileSync(distIndex, 'utf8')
+          .replace(
+            '<meta name="vk-api-mode" content="static" />',
+            '<meta name="vk-api-mode" content="live" />'
+          );
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-cache');
+        res.send(html);
+        return;
+      }
+      res.status(404).send('Production bundle not built yet.');
     });
   }
 

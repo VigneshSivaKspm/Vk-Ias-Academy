@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { PublicSiteBootstrap } from '@shared/types';
+import { fetchBootstrapData } from '@/lib/apiClient';
 
 interface SiteContextValue {
   data: PublicSiteBootstrap | null;
@@ -10,14 +11,6 @@ interface SiteContextValue {
 
 const SiteContext = createContext<SiteContextValue | undefined>(undefined);
 
-async function fetchBootstrapPayload(): Promise<PublicSiteBootstrap> {
-  const res = await fetch('/api/public/bootstrap');
-  if (!res.ok) {
-    throw new Error(`Unable to load academy portal data (${res.status}).`);
-  }
-  return (await res.json()) as PublicSiteBootstrap;
-}
-
 export function SiteProvider({ children }: { children: React.ReactNode }) {
   const [data, setData] = useState<PublicSiteBootstrap | null>(null);
   const [loading, setLoading] = useState(true);
@@ -27,7 +20,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
     setLoading(true);
     setError(null);
     try {
-      const json = await fetchBootstrapPayload();
+      const json = await fetchBootstrapData();
       setData(json);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to reach academy server.');
@@ -38,7 +31,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    fetchBootstrapPayload()
+    fetchBootstrapData()
       .then((json) => {
         if (active) {
           setData(json);

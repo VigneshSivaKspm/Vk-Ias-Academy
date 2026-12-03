@@ -6,6 +6,7 @@ import { PageMeta } from '@/components/seo/PageMeta';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { CourseCard } from '@/components/courses/CourseCard';
 import { useSiteData } from '@/context/SiteContext';
+import { fetchCoursesList } from '@/lib/apiClient';
 import type { Course } from '@shared/types';
 
 interface CoursesPageProps {
@@ -32,47 +33,33 @@ export function CoursesPage({ presetCategory }: CoursesPageProps) {
 
   useEffect(() => {
     let active = true;
-    const controller = new AbortController();
 
-    async function fetchCourses() {
-      const qs = new URLSearchParams();
-      if (searchQuery) qs.set('search', searchQuery);
-      if (categoryParam && categoryParam !== 'all') qs.set('category', categoryParam);
-      if (examParam !== 'All') qs.set('exam', examParam);
-      if (modeParam !== 'All') qs.set('mode', modeParam);
-      if (upcomingOnly) qs.set('upcomingOnly', 'true');
-      qs.set('sort', sortParam);
-      qs.set('page', String(pageParam));
-      qs.set('limit', '9');
-
-      try {
-        const res = await fetch(`/api/public/courses?${qs.toString()}`, {
-          signal: controller.signal,
-        });
-        if (!res.ok) throw new Error('Failed to load courses');
-        const json = (await res.json()) as {
-          items: Course[];
-          total: number;
-          totalPages: number;
-        };
+    fetchCoursesList({
+      search: searchQuery,
+      category: categoryParam,
+      exam: examParam,
+      mode: modeParam,
+      upcomingOnly,
+      sort: sortParam,
+      page: pageParam,
+      limit: 9,
+    })
+      .then((json) => {
         if (active) {
           setCourses(json.items);
           setTotal(json.total);
           setTotalPages(json.totalPages);
         }
-      } catch (err) {
-        if ((err as Error).name !== 'AbortError' && active) {
-          setCourses([]);
-        }
-      } finally {
+      })
+      .catch(() => {
+        if (active) setCourses([]);
+      })
+      .finally(() => {
         if (active) setLoading(false);
-      }
-    }
+      });
 
-    void fetchCourses();
     return () => {
       active = false;
-      controller.abort();
     };
   }, [searchQuery, categoryParam, examParam, modeParam, upcomingOnly, sortParam, pageParam]);
 
@@ -131,6 +118,11 @@ export function CoursesPage({ presetCategory }: CoursesPageProps) {
         title={`${hdr.title} | VK IAS ACADEMY`}
         description={hdr.subtitle}
         canonicalPath={presetCategory ? `/courses/${presetCategory}` : '/courses'}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Courses', path: '/courses' },
+          ...(presetCategory ? [{ name: hdr.title, path: `/courses/${presetCategory}` }] : []),
+        ]}
       />
 
       {/* Page Hero */}

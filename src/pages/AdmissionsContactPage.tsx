@@ -28,6 +28,10 @@ export function AdmissionsContactPage({ mode }: { mode: 'admissions' | 'contact'
         title={`${title} | VK IAS ACADEMY`}
         description={subtitle}
         canonicalPath={isAdmissions ? '/admissions' : '/contact'}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: title, path: isAdmissions ? '/admissions' : '/contact' },
+        ]}
       />
 
       <section className="bg-[#F7F5EF] border-b border-[#E2E8F0] py-12 lg:py-16">

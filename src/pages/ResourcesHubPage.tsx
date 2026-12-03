@@ -4,6 +4,7 @@ import { MainLayout } from '@/components/layout/MainLayout';
 import { PageMeta } from '@/components/seo/PageMeta';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { useSiteData } from '@/context/SiteContext';
+import { triggerResourceDownload } from '@/lib/apiClient';
 
 interface ResourcesHubPageProps {
   mode: 'study-materials' | 'pyq' | 'free-resources';
@@ -56,6 +57,10 @@ export function ResourcesHubPage({ mode }: ResourcesHubPageProps) {
         title={`${hdr.title} | VK IAS ACADEMY`}
         description={hdr.subtitle}
         canonicalPath={hdr.path}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: hdr.title, path: hdr.path },
+        ]}
       />
 
       <section className="bg-[#F7F5EF] border-b border-[#E2E8F0] py-12 lg:py-16">
@@ -136,16 +141,14 @@ export function ResourcesHubPage({ mode }: ResourcesHubPageProps) {
                         <Eye className="h-3.5 w-3.5" />
                         {isExpanded ? 'Hide Reader' : 'Preview Outline'}
                       </button>
-                      {resItem.downloadUrl && (
-                        <a
-                          href={resItem.downloadUrl}
-                          download
-                          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#0B1930] px-4 py-2 text-xs font-semibold text-white hover:bg-[#142C4C]"
-                        >
-                          <Download className="h-3.5 w-3.5 text-[#C6A15B]" />
-                          Download Study Guide
-                        </a>
-                      )}
+                      <button
+                        type="button"
+                        onClick={() => triggerResourceDownload(resItem)}
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#0B1930] px-4 py-2 text-xs font-semibold text-white hover:bg-[#142C4C] cursor-pointer"
+                      >
+                        <Download className="h-3.5 w-3.5 text-[#C6A15B]" />
+                        Download Study Guide
+                      </button>
                     </div>
                   </div>
 

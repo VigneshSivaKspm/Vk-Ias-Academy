@@ -17,6 +17,7 @@ import { PageMeta } from '@/components/seo/PageMeta';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { Accordion } from '@/components/common/Accordion';
 import { CourseCard } from '@/components/courses/CourseCard';
+import { fetchCourseDetail } from '@/lib/apiClient';
 
 const SECTION_LINKS = [
   { id: 'overview', label: 'Overview' },
@@ -45,18 +46,11 @@ export function CourseDetailPage() {
       setLoading(true);
       setNotFound(false);
       try {
-        const res = await fetch(`/api/public/courses/${category}/${slug}`);
-        if (res.status === 404) {
+        const json = await fetchCourseDetail(category || '', slug || '');
+        if (!json) {
           if (active) setNotFound(true);
           return;
         }
-        if (!res.ok) throw new Error('Unable to load course');
-        const json = (await res.json()) as {
-          course: Course;
-          batches: Batch[];
-          related: Course[];
-          faculty: FacultyMember[];
-        };
         if (active) {
           setCourse(json.course);
           setBatches(json.batches);
@@ -136,9 +130,11 @@ export function CourseDetailPage() {
     '@type': 'Course',
     name: course.title,
     description: course.shortDescription,
+    inLanguage: 'en',
     provider: {
       '@type': 'EducationalOrganization',
       name: 'VK IAS ACADEMY',
+      url: 'https://vkiasacademy.com/',
     },
   };
 
@@ -148,6 +144,12 @@ export function CourseDetailPage() {
         title={course.seoTitle || `${course.title} | VK IAS ACADEMY`}
         description={course.seoDescription || course.shortDescription}
         canonicalPath={`/courses/${course.categorySlug}/${course.slug}`}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Courses', path: '/courses' },
+          { name: course.categoryName, path: `/courses/${course.categorySlug}` },
+          { name: course.title, path: `/courses/${course.categorySlug}/${course.slug}` },
+        ]}
         structuredData={courseSchema}
       />
 

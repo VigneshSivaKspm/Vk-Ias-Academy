@@ -5,6 +5,7 @@ import type { Article } from '@shared/types';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { PageMeta } from '@/components/seo/PageMeta';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
+import { fetchArticleDetail } from '@/lib/apiClient';
 
 export function ArticleDetailPage({ kind }: { kind: 'current-affairs' | 'blog' }) {
   const { slug } = useParams<{ slug: string }>();
@@ -17,12 +18,11 @@ export function ArticleDetailPage({ kind }: { kind: 'current-affairs' | 'blog' }
 
   useEffect(() => {
     let active = true;
-    fetch(`/api/public/articles/${slug}`)
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Not found'))))
-      .then((json: { article: Article; related: Article[] }) => {
+    fetchArticleDetail(slug || '')
+      .then((json) => {
         if (active) {
-          setArticle(json.article);
-          setRelated(json.related);
+          setArticle(json?.article ?? null);
+          setRelated(json?.related ?? []);
         }
       })
       .catch(() => {
@@ -103,6 +103,12 @@ export function ArticleDetailPage({ kind }: { kind: 'current-affairs' | 'blog' }
         title={`${article.title} | VK IAS ACADEMY`}
         description={article.summary}
         canonicalPath={`${basePath}/${article.slug}`}
+        ogType="article"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: parentTitle, path: basePath },
+          { name: article.title, path: `${basePath}/${article.slug}` },
+        ]}
         structuredData={{
           '@context': 'https://schema.org',
           '@type': 'Article',
@@ -110,6 +116,12 @@ export function ArticleDetailPage({ kind }: { kind: 'current-affairs' | 'blog' }
           datePublished: article.publishedDate,
           dateModified: article.updatedDate,
           description: article.summary,
+          mainEntityOfPage: `https://vkiasacademy.com${basePath}/${article.slug}`,
+          publisher: {
+            '@type': 'EducationalOrganization',
+            name: 'VK IAS ACADEMY',
+            url: 'https://vkiasacademy.com/',
+          },
         }}
       />
 

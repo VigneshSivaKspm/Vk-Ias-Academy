@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import path from 'path';
+import fs from 'node:fs';
 
 function vkIasBackendPlugin(): Plugin {
   let cachedApiApp: ((req: never, res: never, next: () => void) => void) | null = null;
@@ -20,8 +21,13 @@ function vkIasBackendPlugin(): Plugin {
     use: (fn: (req: { url?: string }, res: unknown, next: () => void) => void) => void;
   }) => {
     middlewares.use((req, res, next) => {
-      const url = req.url || '';
-      if (url.startsWith('/api') || url === '/sitemap.xml' || url === '/robots.txt') {
+      const url = (req.url || '').split('?')[0];
+      if (
+        url.startsWith('/api') ||
+        url === '/sitemap.xml' ||
+        url === '/sitemap.xsl' ||
+        url === '/robots.txt'
+      ) {
         getApiMiddleware()
           .then((apiApp) => apiApp(req as never, res as never, next))
           .catch(next);
@@ -33,12 +39,44 @@ function vkIasBackendPlugin(): Plugin {
 
   return {
     name: 'vk-ias-embedded-api',
+    transformIndexHtml(html, ctx) {
+      if (!ctx.server) return html;
+      return html.replace(
+        '<meta name="vk-api-mode" content="static" />',
+        '<meta name="vk-api-mode" content="live" />'
+      );
+    },
     configureServer(server) {
       if (process.env.EXTERNAL_API === 'true') return;
       attachApi(server.middlewares);
     },
     configurePreviewServer(server) {
       attachApi(server.middlewares);
+      const distIndex = path.resolve(import.meta.dirname, 'dist', 'index.html');
+      server.middlewares.use((req, res, next) => {
+        const url = (req.url || '').split('?')[0];
+        const acceptsHtml = (req.headers.accept || '').includes('text/html');
+        if (
+          req.method === 'GET' &&
+          !url.startsWith('/api') &&
+          !url.startsWith('/assets') &&
+          !url.includes('.') &&
+          acceptsHtml &&
+          fs.existsSync(distIndex)
+        ) {
+          const html = fs
+            .readFileSync(distIndex, 'utf8')
+            .replace(
+              '<meta name="vk-api-mode" content="static" />',
+              '<meta name="vk-api-mode" content="live" />'
+            );
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          res.setHeader('Cache-Control', 'no-cache');
+          res.end(html);
+          return;
+        }
+        next();
+      });
     },
   };
 }

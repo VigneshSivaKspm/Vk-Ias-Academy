@@ -26,6 +26,7 @@ import { CounsellingForm } from '@/components/forms/CounsellingForm';
 import { Accordion } from '@/components/common/Accordion';
 import { useLanguage } from '@/context/LanguageContext';
 import { useSiteData } from '@/context/SiteContext';
+import { triggerResourceDownload } from '@/lib/apiClient';
 
 type CourseTab = 'all' | 'UPSC' | 'TNPSC' | 'online' | 'Test Series';
 
@@ -99,15 +100,51 @@ export function HomePage() {
     ? t.hero.secondaryCtaFree
     : t.hero.secondaryCtaFallback;
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : '';
-  const orgSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'EducationalOrganization',
-    name: settings?.academyName || 'VK IAS ACADEMY',
-    description: settings?.globalSeoDescription,
-    url: origin,
-    logo: origin ? `${origin}/logo/android-chrome-512x512.png` : '/logo/android-chrome-512x512.png',
-  };
+  const canonicalBase =
+    (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') ||
+    'https://vkiasacademy.com';
+
+  const homeSchema = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'EducationalOrganization',
+      '@id': `${canonicalBase}/#organization`,
+      name: settings?.academyName || 'VK IAS ACADEMY',
+      description: settings?.globalSeoDescription,
+      url: `${canonicalBase}/`,
+      logo: `${canonicalBase}/logo/android-chrome-512x512.png`,
+      areaServed: ['Tamil Nadu', 'India'],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': `${canonicalBase}/#website`,
+      url: `${canonicalBase}/`,
+      name: 'VK IAS ACADEMY',
+      publisher: { '@id': `${canonicalBase}/#organization` },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${canonicalBase}/courses?q={search_term_string}`,
+        'query-input': 'required name=search_term_string',
+      },
+    },
+    ...(faqs.length > 0
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: faqs.slice(0, 6).map((f) => ({
+              '@type': 'Question',
+              name: f.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: f.answer,
+              },
+            })),
+          },
+        ]
+      : []),
+  ];
 
   return (
     <MainLayout>
@@ -118,7 +155,7 @@ export function HomePage() {
           'Structured preparation for UPSC CSE and TNPSC examinations across Tamil Nadu and India.'
         }
         canonicalPath="/"
-        structuredData={orgSchema}
+        structuredData={homeSchema}
       />
 
       {error && (
@@ -1031,14 +1068,13 @@ export function HomePage() {
                         {resItem.title}
                       </div>
                     </div>
-                    {resItem.downloadUrl && (
-                      <a
-                        href={resItem.downloadUrl}
-                        className="shrink-0 rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-xs font-semibold text-[#0B1930] hover:bg-[#F7F5EF]"
-                      >
-                        Download
-                      </a>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() => triggerResourceDownload(resItem)}
+                      className="shrink-0 rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-xs font-semibold text-[#0B1930] hover:bg-[#F7F5EF] cursor-pointer"
+                    >
+                      Download
+                    </button>
                   </div>
                 ))}
                 {secondaryArticles.slice(0, 1).map((a) => (
