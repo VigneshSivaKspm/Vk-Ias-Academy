@@ -101,12 +101,14 @@ export function HomePage() {
     ? t.hero.secondaryCtaFree
     : t.hero.secondaryCtaFallback;
 
+  const origin = typeof window !== 'undefined' ? window.location.origin : '';
   const orgSchema = {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
     name: settings?.academyName || 'VK IAS ACADEMY',
     description: settings?.globalSeoDescription,
-    url: typeof window !== 'undefined' ? window.location.origin : '',
+    url: origin,
+    logo: origin ? `${origin}/logo/android-chrome-512x512.png` : '/logo/android-chrome-512x512.png',
   };
 
   return (

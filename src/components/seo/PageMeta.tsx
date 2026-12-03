@@ -33,6 +33,7 @@ export function PageMeta({
     ensureMeta('property', 'og:title', title);
     ensureMeta('property', 'og:description', description);
     ensureMeta('property', 'og:type', 'website');
+    ensureMeta('property', 'og:image', `${window.location.origin}/logo/android-chrome-512x512.png`);
 
     if (canonicalPath) {
       const origin = window.location.origin;

@@ -8,7 +8,10 @@ interface BrandLogoProps {
 export function BrandLogo({ variant = 'dark', className = '' }: BrandLogoProps) {
   const textPrimary = variant === 'light' ? 'text-white' : 'text-[#0B1930]';
   const textSecondary = variant === 'light' ? 'text-[#C6A15B]' : 'text-[#9D7938]';
-  const borderCol = variant === 'light' ? 'border-[#C6A15B]/50' : 'border-[#0B1930]/15';
+  const badgeStyle =
+    variant === 'light'
+      ? 'bg-white border-[#C6A15B]/55 p-1 shadow-sm'
+      : 'bg-white border-[#E2E8F0] p-0.5 shadow-2xs';
 
   return (
     <Link
@@ -17,24 +20,15 @@ export function BrandLogo({ variant = 'dark', className = '' }: BrandLogoProps) 
       aria-label="VK IAS ACADEMY — Home"
     >
       <span
-        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0B1930] border ${borderCol} shadow-xs transition-transform duration-200 group-hover:scale-[1.03]`}
+        className={`flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border transition-transform duration-200 group-hover:scale-[1.03] ${badgeStyle}`}
       >
-        <svg viewBox="0 0 36 36" className="h-6 w-6" fill="none" aria-hidden="true">
-          <path
-            d="M7 9.5L13.2 26.5L17.8 14.5"
-            stroke="#FFFFFF"
-            strokeWidth="2.3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M20.5 9.5V26.5M29 9.5L21.5 18L29 26.5"
-            stroke="#C6A15B"
-            strokeWidth="2.3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <img
+          src="/logo/android-chrome-192x192.png"
+          alt="VK IAS ACADEMY emblem"
+          width={48}
+          height={48}
+          className="h-full w-full object-contain"
+        />
       </span>
       <span className="flex flex-col leading-none">
         <span

@@ -384,9 +384,16 @@ export function AdminPortalPage() {
           noIndex
         />
         <div className="w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-white p-8 shadow-lg space-y-6">
-          <div className="space-y-2 text-center flex flex-col items-center">
-            <BrandLogo variant="dark" />
-            <div className="pt-3 inline-flex items-center gap-1.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1 text-xs font-semibold text-[#0B1930]">
+          <div className="space-y-3 text-center flex flex-col items-center">
+            <img
+              src="/logo/android-chrome-512x512.png"
+              alt="VK IAS ACADEMY official logo"
+              className="h-24 w-24 rounded-2xl border border-[#E2E8F0] bg-white p-1.5 object-contain shadow-xs"
+            />
+            <span className="font-[var(--font-heading)] text-lg font-bold tracking-[0.06em] text-[#0B1930]">
+              VK IAS ACADEMY
+            </span>
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1 text-xs font-semibold text-[#0B1930]">
               <Lock className="h-3.5 w-3.5 text-[#9D7938]" />
               Academy CMS &amp; Enquiry CRM
             </div>

@@ -22,9 +22,16 @@ export function AboutPage() {
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'About Us' }]} />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#9D7938]">
-                INSTITUTIONAL INTRODUCTION
-              </span>
+              <div className="flex items-center gap-4">
+                <img
+                  src="/logo/android-chrome-192x192.png"
+                  alt="VK IAS ACADEMY emblem"
+                  className="h-16 w-16 rounded-xl border border-[#E2E8F0] bg-white p-1 object-contain shadow-xs"
+                />
+                <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#9D7938]">
+                  INSTITUTIONAL INTRODUCTION
+                </span>
+              </div>
               <h1 className="section-heading text-[#0B1930]">
                 Purposeful Civil Services Education Built on Academic Discipline.
               </h1>

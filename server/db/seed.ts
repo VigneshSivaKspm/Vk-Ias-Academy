@@ -1397,6 +1397,13 @@ KEY REVISION OBSERVATIONS
     `INSERT INTO media (title, url, alt_text, category, mime_type) VALUES (?, ?, ?, ?, ?)`
   );
   insertMedia.run(
+    'VK IAS ACADEMY Official Emblem',
+    '/logo/android-chrome-512x512.png',
+    'Official VK IAS ACADEMY target, rising arrow, star and open book brand emblem',
+    'brand',
+    'image/png'
+  );
+  insertMedia.run(
     'Editorial Aspirants Study Hall',
     '/images/hero-aspirants.jpg',
     'Indian civil services aspirants studying textbooks and notes in a sunlit academic hall',
