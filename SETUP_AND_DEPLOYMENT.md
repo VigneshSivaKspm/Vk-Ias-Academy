@@ -1,0 +1,50 @@
+# VK IAS ACADEMY — Setup & Deployment Guide
+
+## Architecture Overview
+
+- **Frontend:** React 19 + Vite + TypeScript (strict) + Tailwind CSS v4 + Motion + React Hook Form + Zod
+- **Backend API:** Express 5 + Node.js built-in SQLite (`node:sqlite` `DatabaseSync`)
+- **Bilingual Support:** English (default) & Tamil (`Noto Sans Tamil`)
+- **Integrity Controls:** Preview vs Production publication mode (`website_settings`), hidden unconfirmed contact slots, verification gates for Faculty/Results/Testimonials, automatic IST filtering of past batches.
+
+## Local Development
+
+1. Copy `.env.example` to `.env` and adjust secrets/admin credentials:
+   ```bash
+   cp .env.example .env
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Run both the Express API (`http://localhost:4000`) and Vite dev server (`http://localhost:5173`):
+   ```bash
+   npm run dev
+   ```
+
+## Verification Commands
+
+- **TypeScript Strict Check:** `npm run typecheck`
+- **ESLint:** `npm run lint`
+- **API & Integrity Integration Tests:** `npm test`
+- **Production Frontend Build (`dist/`):** `npm run build`
+
+## Production Deployment
+
+1. Set environment variables (`NODE_ENV=production`, strong 32+ char `SESSION_SECRET`, `SITE_URL`, `CORS_ORIGIN`, `ADMIN_BOOTSTRAP_EMAIL`, `ADMIN_BOOTSTRAP_PASSWORD`).
+2. Build the Vite SPA bundle:
+   ```bash
+   npm run build
+   ```
+3. Start the production Express server (serves both `/api/*` endpoints and static `dist/`):
+   ```bash
+   npm start
+   ```
+   *(On Windows CMD/PowerShell without POSIX env prefixing, run `npm run start:win` or set `$env:NODE_ENV="production"; npx tsx server/index.ts`.)*
+
+## Publishing Confirmed Academy Data
+
+1. Visit `/admin` and sign in using the administrator credentials configured via `.env` (or `.env.example` defaults during initial local setup — **change immediately in production**).
+2. Under **Settings & Flags**, populate verified phone, WhatsApp number, email, campus address, and office hours.
+3. Under **Courses**, **Batches**, and **Resources**, switch approved blueprints from `preview` to `published`.
+4. Switch **Publication Mode** from `preview` to `production` to hide all unconfirmed demonstration blueprints.

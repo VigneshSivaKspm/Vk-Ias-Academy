@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#F7F5EF"/>
+  <rect x="0" y="0" width="800" height="500" fill="url(#bgGrad)"/>
+  <g opacity="0.16" stroke="#0B1930" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="500"/>
+    <line x1="720" y1="0" x2="720" y2="500"/>
+    <line x1="0" y1="420" x2="800" y2="420"/>
+  </g>
+  <!-- Classical South Indian Architectural Colonnade Silhouette -->
+  <path d="M120 420V215H170V420" fill="#142C4C" fill-opacity="0.08" stroke="#0B1930" stroke-width="1.5"/>
+  <path d="M110 215H180V198H110V215Z" fill="#0B1930"/>
+  <path d="M230 420V195H280V420" fill="#142C4C" fill-opacity="0.08" stroke="#0B1930" stroke-width="1.5"/>
+  <path d="M220 195H290V178H220V195Z" fill="#0B1930"/>
+  <path d="M520 420V195H570V420" fill="#142C4C" fill-opacity="0.08" stroke="#0B1930" stroke-width="1.5"/>
+  <path d="M510 195H580V178H510V195Z" fill="#0B1930"/>
+  <path d="M630 420V215H680V420" fill="#142C4C" fill-opacity="0.08" stroke="#0B1930" stroke-width="1.5"/>
+  <path d="M620 215H690V198H620V215Z" fill="#0B1930"/>
+  <!-- Central Stepped Academic Sanctum -->
+  <rect x="330" y="130" width="140" height="290" fill="#0B1930"/>
+  <rect x="348" y="150" width="104" height="270" fill="#142C4C"/>
+  <path d="M360 130L375 98H425L440 130H360Z" fill="#C6A15B" fill-opacity="0.88"/>
+  <rect x="384" y="76" width="32" height="22" fill="#0B1930"/>
+  <!-- Study Volumes Foreground -->
+  <rect x="355" y="250" width="90" height="14" rx="2" fill="#F7F5EF"/>
+  <rect x="355" y="274" width="90" height="14" rx="2" fill="#C6A15B"/>
+  <rect x="355" y="298" width="90" height="14" rx="2" fill="#F7F5EF" fill-opacity="0.85"/>
+  <circle cx="400" cy="198" r="24" stroke="#C6A15B" stroke-width="2"/>
+  <path d="M400 182V214M384 198H416" stroke="#C6A15B" stroke-width="1.5" stroke-opacity="0.6"/>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F7F5EF"/>
+      <stop offset="1" stop-color="#EAE4D7"/>
+    </linearGradient>
+  </defs>
+</svg>

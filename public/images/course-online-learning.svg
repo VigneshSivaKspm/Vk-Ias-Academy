@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#0B1930"/>
+  <rect x="48" y="48" width="704" height="404" rx="14" fill="#142C4C" stroke="#C6A15B" stroke-opacity="0.35" stroke-width="1.25"/>
+  <!-- Top Workspace Header Bar -->
+  <rect x="48" y="48" width="704" height="46" rx="14" fill="#0B1930"/>
+  <circle cx="80" cy="71" r="5" fill="#C6A15B"/>
+  <circle cx="100" cy="71" r="5" fill="#475569"/>
+  <circle cx="120" cy="71" r="5" fill="#475569"/>
+  <rect x="590" y="62" width="132" height="18" rx="4" fill="#1E3A5F"/>
+  <!-- Left Video / Lecture Canvas -->
+  <rect x="76" y="118" width="430" height="252" rx="10" fill="#081224" stroke="#C6A15B" stroke-opacity="0.22"/>
+  <path d="M120 175H330M120 202H270M120 229H310" stroke="#F8FAFC" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+  <rect x="120" y="264" width="160" height="68" rx="6" fill="#142C4C" stroke="#C6A15B" stroke-opacity="0.5"/>
+  <rect x="300" y="264" width="160" height="68" rx="6" fill="#142C4C"/>
+  <circle cx="291" cy="212" r="24" fill="#C6A15B" fill-opacity="0.2" stroke="#C6A15B" stroke-width="1.5"/>
+  <path d="M286 202L302 212L286 222V202Z" fill="#C6A15B"/>
+  <!-- Right Structured Outline Panel -->
+  <rect x="526" y="118" width="198" height="252" rx="10" fill="#0F213D" stroke="#E2E8F0" stroke-opacity="0.12"/>
+  <rect x="546" y="142" width="110" height="10" rx="3" fill="#C6A15B"/>
+  <rect x="546" y="172" width="158" height="32" rx="6" fill="#142C4C"/>
+  <rect x="546" y="216" width="158" height="32" rx="6" fill="#142C4C"/>
+  <rect x="546" y="260" width="158" height="32" rx="6" fill="#142C4C"/>
+  <rect x="546" y="304" width="158" height="32" rx="6" fill="#142C4C"/>
+  <!-- Bottom Progress Ribbon -->
+  <rect x="76" y="392" width="648" height="32" rx="8" fill="#0F213D"/>
+  <rect x="92" y="405" width="380" height="6" rx="3" fill="#1E3A5F"/>
+  <rect x="92" y="405" width="240" height="6" rx="3" fill="#C6A15B"/>
+</svg>

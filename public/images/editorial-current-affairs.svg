@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#142C4C"/>
+  <!-- Architectural Dome & Colonnade Study -->
+  <path d="M0 390H800" stroke="#C6A15B" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M260 390V270C260 192.68 322.68 130 400 130C477.32 130 540 192.68 540 270V390" stroke="#C6A15B" stroke-width="1.5" stroke-opacity="0.65"/>
+  <path d="M310 390V275C310 225.294 350.294 185 400 185C449.706 185 490 225.294 490 275V390" fill="#0B1930" stroke="#FFFFFF" stroke-opacity="0.22"/>
+  <!-- Pillars -->
+  <rect x="130" y="220" width="24" height="170" fill="#0B1930" stroke="#C6A15B" stroke-opacity="0.35"/>
+  <rect x="190" y="220" width="24" height="170" fill="#0B1930" stroke="#C6A15B" stroke-opacity="0.35"/>
+  <rect x="586" y="220" width="24" height="170" fill="#0B1930" stroke="#C6A15B" stroke-opacity="0.35"/>
+  <rect x="646" y="220" width="24" height="170" fill="#0B1930" stroke="#C6A15B" stroke-opacity="0.35"/>
+  <rect x="115" y="204" width="570" height="16" fill="#0B1930" stroke="#C6A15B" stroke-opacity="0.45"/>
+  <!-- Editorial Grid Accents -->
+  <circle cx="400" cy="96" r="14" stroke="#C6A15B" stroke-width="1.5"/>
+  <line x1="400" y1="60" x2="400" y2="130" stroke="#C6A15B" stroke-opacity="0.35"/>
+</svg>
