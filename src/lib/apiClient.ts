@@ -206,6 +206,24 @@ export async function fetchArticleDetail(
   return (await res.json()) as { article: Article; related: Article[] };
 }
 
+export interface ChatMessage {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
+export async function sendChatMessage(messages: ChatMessage[]): Promise<string> {
+  const res = await fetch(apiUrl('/api/chat'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ messages }),
+  });
+  const data = (await res.json().catch(() => ({}))) as { reply?: string; error?: string };
+  if (!res.ok || !data.reply) {
+    throw new Error(data.error || 'The assistant is unavailable right now. Please try again shortly.');
+  }
+  return data.reply;
+}
+
 export function triggerResourceDownload(resource: AcademicResource): void {
   if (isLiveApiAvailable() && resource.downloadUrl) {
     window.location.assign(apiUrl(resource.downloadUrl));

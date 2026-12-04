@@ -14,7 +14,7 @@
     "start:win": "cmd /c \"set NODE_ENV=production&& npx tsx server/index.ts\"",
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
-    "lint": "eslint src server shared",
+    "lint": "eslint src server shared api",
     "test": "tsx --test server/tests/api.test.ts"
   },
   "keywords": [

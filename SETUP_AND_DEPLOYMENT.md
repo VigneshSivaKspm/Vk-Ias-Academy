@@ -42,6 +42,13 @@
    ```
    *(On Windows CMD/PowerShell without POSIX env prefixing, run `npm run start:win` or set `$env:NODE_ENV="production"; npx tsx server/index.ts`.)*
 
+## Chat Assistant (Groq)
+
+- Set `GROQ_API_KEY` (and optionally `GROQ_MODEL`) in `.env` locally. Restart the dev server after changing it.
+- **Vercel:** `.env` is not uploaded. Add `GROQ_API_KEY` under Project Settings → Environment Variables, then redeploy. `api/chat.ts` serves `/api/chat` there.
+- On the Node server the assistant answers from the database, including admin edits. On Vercel it answers from `shared/catalogData.ts`.
+- Never expose the key through a `VITE_` variable.
+
 ## Publishing Confirmed Academy Data
 
 1. Visit `/admin` and sign in using the administrator credentials configured via `.env` (or `.env.example` defaults during initial local setup — **change immediately in production**).

@@ -18,6 +18,7 @@ import {
 } from '../db/mappers.js';
 import { enquirySubmissionSchema } from '../../shared/validation.js';
 import { generateEnquiryReference, getTodayIstDate, recordAuditLog } from '../utils/security.js';
+import { handleChat, type ChatKnowledge } from '../chat/assistant.js';
 import type { PublicSiteBootstrap } from '../../shared/types.js';
 
 export const publicRouter = Router();
@@ -32,11 +33,62 @@ const enquiryRateLimiter = rateLimit({
   },
 });
 
+const chatRateLimiter = rateLimit({
+  windowMs: 5 * 60 * 1000,
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many chat messages. Please wait a few minutes before trying again.' },
+});
+
 function getSettingsRow() {
   const db = getDb();
   const row = db.prepare('SELECT * FROM website_settings WHERE id = 1').get() as Record<string, unknown>;
   return mapWebsiteSettings(row);
 }
+
+function getChatKnowledge(): ChatKnowledge {
+  const db = getDb();
+  const settings = getSettingsRow();
+  const statuses = getVisibleStatusesClause(settings.publicationMode);
+
+  const courses = db
+    .prepare(
+      `SELECT c.*, cc.slug as category_slug, cc.name as category_name
+       FROM courses c
+       JOIN course_categories cc ON cc.id = c.category_id
+       WHERE c.status IN ${statuses}
+       ORDER BY c.sort_order ASC, c.id ASC`
+    )
+    .all()
+    .map((r) => mapCourse(r as Record<string, unknown>));
+
+  const batches = db
+    .prepare(
+      `SELECT b.*, c.title as course_title, c.slug as course_slug, cc.slug as category_slug
+       FROM batches b
+       JOIN courses c ON c.id = b.course_id
+       JOIN course_categories cc ON cc.id = c.category_id
+       WHERE b.status IN ${statuses}
+         AND b.commencement_date >= ?
+         AND b.admission_status != 'Closed'
+       ORDER BY b.commencement_date ASC`
+    )
+    .all(getTodayIstDate())
+    .map((r) => mapBatch(r as Record<string, unknown>));
+
+  const faqs = db
+    .prepare(`SELECT * FROM faqs WHERE status IN ${statuses} ORDER BY sort_order ASC`)
+    .all()
+    .map((r) => mapFaq(r as Record<string, unknown>));
+
+  return { settings, courses, batches, faqs };
+}
+
+publicRouter.post('/chat', chatRateLimiter, async (req, res) => {
+  const result = await handleChat(req.body, getChatKnowledge);
+  res.status(result.status).json(result.body);
+});
 
 publicRouter.get('/health', (_req, res) => {
   const db = getDb();

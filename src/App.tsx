@@ -18,6 +18,7 @@ import { GatedInstitutionalPage } from '@/pages/GatedInstitutionalPage';
 import { LegalDraftPage } from '@/pages/LegalDraftPage';
 import { AdminPortalPage } from '@/pages/AdminPortalPage';
 import { MainLayout } from '@/components/layout/MainLayout';
+import { ChatWidget } from '@/components/chat/ChatWidget';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -99,6 +100,7 @@ export function App() {
               <Route path="/admin" element={<AdminPortalPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
+            <ChatWidget />
           </BrowserRouter>
         </SiteProvider>
       </LanguageProvider>
