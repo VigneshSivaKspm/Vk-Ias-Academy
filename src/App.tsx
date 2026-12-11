@@ -20,6 +20,7 @@ import { LegalDraftPage } from '@/pages/LegalDraftPage';
 import { AdminPortalPage } from '@/pages/AdminPortalPage';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { ChatWidget } from '@/components/chat/ChatWidget';
+import { RouteTransition } from '@/components/motion/RouteTransition';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -31,7 +32,8 @@ function ScrollToTop() {
         return;
       }
     }
-    window.scrollTo(0, 0);
+    // Instant, so the new page is not seen scrolling as the transition curtain lifts
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname, hash]);
   return null;
 }
@@ -104,6 +106,7 @@ export function App() {
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
             <ChatWidget />
+            <RouteTransition />
           </BrowserRouter>
         </SiteProvider>
       </LanguageProvider>

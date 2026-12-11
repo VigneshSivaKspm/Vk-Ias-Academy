@@ -81,8 +81,9 @@
 }
 
 .card-editorial:hover {
-  border-color: #CBD5E1;
-  box-shadow: 0 14px 34px -10px rgba(11, 25, 48, 0.11);
+  transform: translateY(-6px);
+  border-color: #C6A15B;
+  box-shadow: 0 20px 40px -12px rgba(11, 25, 48, 0.18);
 }
 
 .section-pad {
@@ -104,6 +105,97 @@
   background-size: 48px 48px;
 }
 
+/* ---------- Motion graphics ---------- */
+
+/* Scroll reveal, driven by components/motion/useScrollReveal.ts */
+[data-reveal="pending"] {
+  opacity: 0;
+}
+
+[data-reveal="shown"] {
+  animation: reveal-up 750ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(40px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Gold rule that draws itself under inner page titles */
+h1.section-heading::after {
+  content: "";
+  display: block;
+  width: 5rem;
+  height: 4px;
+  margin-top: 0.75rem;
+  border-radius: 999px;
+  background: #C6A15B;
+  transform-origin: left;
+  animation: draw-rule 800ms cubic-bezier(0.22, 1, 0.36, 1) 600ms both;
+}
+
+@keyframes draw-rule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Home hero */
+.hero-glow {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(70px);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  to { translate: 80px 50px; scale: 1.2; }
+}
+
+.hero-orbit {
+  animation: spin 40s linear infinite;
+}
+
+.hero-particle {
+  position: absolute;
+  border-radius: 999px;
+  background: #C6A15B;
+  animation: rise 7s ease-in-out infinite;
+}
+
+@keyframes rise {
+  0%, 100% { translate: 0 0; opacity: 0.25; }
+  50% { translate: 14px -32px; opacity: 0.9; }
+}
+
+.hero-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { translate: 0 -10px; }
+}
+
+.hero-zoom {
+  animation: zoom 16s ease-in-out infinite alternate;
+}
+
+@keyframes zoom {
+  to { scale: 1.1; }
+}
+
+/* Subject ticker */
+.marquee-track {
+  animation: marquee 60s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -118,6 +210,9 @@
 @media print {
   header, footer, nav, .no-print {
     display: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
   }
   body {
     background: #ffffff !important;
