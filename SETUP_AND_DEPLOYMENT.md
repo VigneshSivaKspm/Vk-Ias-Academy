@@ -42,6 +42,13 @@
    ```
    *(On Windows CMD/PowerShell without POSIX env prefixing, run `npm run start:win` or set `$env:NODE_ENV="production"; npx tsx server/index.ts`.)*
 
+## SEO & Sitemap
+
+- `npm run build` generates `sitemap.xml`, `sitemap.html` (tree view) and `robots.txt`, then writes a prerendered `index.html` with its own title, description, canonical URL and structured data for every page.
+- The page list lives in `shared/sitePages.ts`. When you add a route in `src/App.tsx`, add it there too.
+- On Vercel these come from `shared/catalogData.ts`; rebuild after changing content. On the Node server `sitemap.xml` and `sitemap.html` follow the database.
+- After the first deploy, verify `vkiasacademy.com` in [Google Search Console](https://search.google.com/search-console) and submit `https://vkiasacademy.com/sitemap.xml`.
+
 ## Chat Assistant (Groq)
 
 - Set `GROQ_API_KEY` (and optionally `GROQ_MODEL`) in `.env` locally. Restart the dev server after changing it.

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation, Link } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation, Link } from 'react-router-dom';
+import { PageMeta } from '@/components/seo/PageMeta';
 import { MotionConfig } from 'motion/react';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { SiteProvider } from '@/context/SiteContext';
@@ -38,6 +39,7 @@ function ScrollToTop() {
 function NotFoundPage() {
   return (
     <MainLayout>
+      <PageMeta title="Page Not Found | VK IAS ACADEMY" description="Page not found." noIndex />
       <div className="container-academy py-24 text-center max-w-lg space-y-4">
         <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#9D7938]">404</div>
         <h1 className="text-3xl font-bold text-[#0B1930]">Page Not Found</h1>
@@ -70,6 +72,7 @@ export function App() {
               <Route path="/courses/upsc" element={<CoursesPage presetCategory="upsc" />} />
               <Route path="/courses/tnpsc" element={<CoursesPage presetCategory="tnpsc" />} />
               <Route path="/courses/online" element={<CoursesPage presetCategory="online" />} />
+              <Route path="/courses/test-series" element={<Navigate to="/test-series" replace />} />
               <Route path="/courses/:category/:slug" element={<CourseDetailPage />} />
 
               <Route path="/test-series" element={<TestSeriesPage />} />

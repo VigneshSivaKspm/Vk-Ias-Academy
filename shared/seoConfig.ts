@@ -8,12 +8,11 @@ export function buildCanonicalUrl(pathname: string, baseUrl = CANONICAL_SITE_URL
   return cleanPath === '/' ? `${cleanBase}/` : `${cleanBase}${cleanPath}`;
 }
 
-export interface SitemapEntry {
-  loc: string;
-  lastmod?: string;
-  changefreq: 'daily' | 'weekly' | 'monthly' | 'yearly';
-  priority: string;
-  section: string;
+/** Listing page for a course category. Test series has its own top-level page. */
+export function categoryPath(categorySlug: string): string {
+  if (categorySlug === 'test-series') return '/test-series';
+  if (['upsc', 'tnpsc', 'online'].includes(categorySlug)) return `/courses/${categorySlug}`;
+  return `/courses?category=${encodeURIComponent(categorySlug)}`;
 }
 
 export function escapeXml(value: string): string {
@@ -25,53 +24,21 @@ export function escapeXml(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
-export function renderSitemapXml(entries: SitemapEntry[]): string {
-  const urlNodes = entries
-    .map((entry) => {
-      const lastmodLine = entry.lastmod ? `\n    <lastmod>${escapeXml(entry.lastmod)}</lastmod>` : '';
-      return `  <url>
-    <loc>${escapeXml(entry.loc)}</loc>${lastmodLine}
-    <changefreq>${entry.changefreq}</changefreq>
-    <priority>${entry.priority}</priority>
-  </url>`;
-    })
-    .join('\n');
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
-<!-- VK IAS ACADEMY Canonical XML Sitemap for ${CANONICAL_SITE_URL} -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urlNodes}
-</urlset>
-`;
-}
-
 export function renderRobotsTxt(baseUrl = CANONICAL_SITE_URL): string {
   const cleanBase = baseUrl.replace(/\/$/, '');
-  return `# robots.txt for ${SITE_BRAND_NAME} (${cleanBase})
+  return `# robots.txt for ${SITE_BRAND_NAME}
+# ${cleanBase}
+
 User-agent: *
 Allow: /
 
-# Exclude administrative, private, and backend endpoints from search indexing
+# Public content API: search engines need it to render pages
+Allow: /api/public/
+
+# Private areas
 Disallow: /admin
-Disallow: /admin/
 Disallow: /api/
 
-# Explicit allow directives for core academic sections
-Allow: /courses
-Allow: /test-series
-Allow: /upcoming-batches
-Allow: /current-affairs
-Allow: /study-materials
-Allow: /previous-year-papers
-Allow: /free-resources
-Allow: /admissions
-Allow: /blog
-Allow: /about
-Allow: /contact
-Allow: /faq
-
-Host: ${cleanBase}
 Sitemap: ${cleanBase}/sitemap.xml
 `;
 }

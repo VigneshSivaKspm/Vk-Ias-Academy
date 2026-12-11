@@ -75,12 +75,20 @@ export function createApp() {
       express.static(distDir, {
         maxAge: process.env.NODE_ENV === 'production' ? '7d' : 0,
         index: false,
+        // Otherwise /about would redirect to /about/ because dist/about/ exists
+        redirect: false,
       })
     );
-    app.get(/^\/(?!api\/).*/, (_req, res) => {
+    app.get(/^\/(?!api\/).*/, (req, res) => {
       if (fs.existsSync(distIndex)) {
+        // Prefer the page with its own prerendered SEO tags (scripts/prerender-seo.ts)
+        const prerendered = path.join(distDir, req.path, 'index.html');
+        const file =
+          prerendered.startsWith(distDir + path.sep) && fs.existsSync(prerendered)
+            ? prerendered
+            : distIndex;
         const html = fs
-          .readFileSync(distIndex, 'utf8')
+          .readFileSync(file, 'utf8')
           .replace(
             '<meta name="vk-api-mode" content="static" />',
             '<meta name="vk-api-mode" content="live" />'

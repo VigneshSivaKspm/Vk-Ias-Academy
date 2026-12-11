@@ -18,6 +18,7 @@ import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { Accordion } from '@/components/common/Accordion';
 import { CourseCard } from '@/components/courses/CourseCard';
 import { fetchCourseDetail } from '@/lib/apiClient';
+import { categoryPath } from '@shared/seoConfig';
 
 const SECTION_LINKS = [
   { id: 'overview', label: 'Overview' },
@@ -147,7 +148,7 @@ export function CourseDetailPage() {
         breadcrumbs={[
           { name: 'Home', path: '/' },
           { name: 'Courses', path: '/courses' },
-          { name: course.categoryName, path: `/courses/${course.categorySlug}` },
+          { name: course.categoryName, path: categoryPath(course.categorySlug) },
           { name: course.title, path: `/courses/${course.categorySlug}/${course.slug}` },
         ]}
         structuredData={courseSchema}
@@ -161,7 +162,7 @@ export function CourseDetailPage() {
             items={[
               { label: 'Home', to: '/' },
               { label: 'Courses', to: '/courses' },
-              { label: course.categoryName, to: `/courses/${course.categorySlug}` },
+              { label: course.categoryName, to: categoryPath(course.categorySlug) },
               { label: course.title },
             ]}
           />

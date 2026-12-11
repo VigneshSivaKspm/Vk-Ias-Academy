@@ -9,7 +9,7 @@
     "dev:client": "vite",
     "dev:server": "tsx watch server/index.ts",
     "seo:generate": "tsx scripts/generate-seo.ts",
-    "build": "npm run seo:generate && vite build",
+    "build": "npm run seo:generate && vite build && tsx scripts/prerender-seo.ts",
     "start": "NODE_ENV=production tsx server/index.ts",
     "start:win": "cmd /c \"set NODE_ENV=production&& npx tsx server/index.ts\"",
     "preview": "vite preview",

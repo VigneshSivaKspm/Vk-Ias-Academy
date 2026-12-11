@@ -105,14 +105,17 @@ describe('VK IAS ACADEMY API & Business Integrity', () => {
     assert.ok(dlText.includes('UNION PUBLIC SERVICE COMMISSION') || dlText.includes('Union Public Service Commission'));
 
     const sitemap = await (await fetch(`${baseUrl}/sitemap.xml`)).text();
-    assert.ok(sitemap.includes('<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>'));
-    assert.ok(sitemap.includes('https://vkiasacademy.com/courses/upsc/upsc-gs-foundation-programme'));
+    assert.ok(sitemap.includes('<loc>https://vkiasacademy.com/courses/upsc/upsc-gs-foundation-programme</loc>'));
+    assert.ok(sitemap.includes('<image:loc>https://vkiasacademy.com/images/'));
     assert.ok(!sitemap.includes('/admin'));
+    const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+    assert.equal(new Set(locs).size, locs.length, 'sitemap URLs must be unique');
 
-    const xslRes = await fetch(`${baseUrl}/sitemap.xsl`);
-    assert.equal(xslRes.status, 200);
-    const xslText = await xslRes.text();
-    assert.ok(xslText.includes('XML Sitemap Tree View'));
+    const treeRes = await fetch(`${baseUrl}/sitemap.html`);
+    assert.equal(treeRes.status, 200);
+    const tree = await treeRes.text();
+    assert.ok(tree.includes('Site tree') && tree.includes('XML tree view'));
+    assert.ok(tree.includes('href="/courses/upsc/upsc-gs-foundation-programme"'));
   });
 
   it('validates counselling enquiries, stores them cleanly, and guards duplicates', async () => {
@@ -286,7 +289,7 @@ describe('VK IAS ACADEMY API & Business Integrity', () => {
     const robots = await (await fetch(`${baseUrl}/robots.txt`)).text();
     assert.ok(robots.includes('Disallow: /admin'));
     assert.ok(robots.includes('Disallow: /api/'));
-    assert.ok(robots.includes('Host: https://vkiasacademy.com'));
+    assert.ok(robots.includes('Allow: /api/public/'));
     assert.ok(robots.includes('Sitemap: https://vkiasacademy.com/sitemap.xml'));
 
     const dl = await fetch(`${baseUrl}/api/resources/upsc-cse-official-syllabus-roadmap/download`);

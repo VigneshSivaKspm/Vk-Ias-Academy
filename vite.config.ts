@@ -25,7 +25,7 @@ function vkIasBackendPlugin(): Plugin {
       if (
         url.startsWith('/api') ||
         url === '/sitemap.xml' ||
-        url === '/sitemap.xsl' ||
+        url === '/sitemap.html' ||
         url === '/robots.txt'
       ) {
         getApiMiddleware()
@@ -52,7 +52,8 @@ function vkIasBackendPlugin(): Plugin {
     },
     configurePreviewServer(server) {
       attachApi(server.middlewares);
-      const distIndex = path.resolve(import.meta.dirname, 'dist', 'index.html');
+      const distDir = path.resolve(import.meta.dirname, 'dist');
+      const distIndex = path.join(distDir, 'index.html');
       server.middlewares.use((req, res, next) => {
         const url = (req.url || '').split('?')[0];
         const acceptsHtml = (req.headers.accept || '').includes('text/html');
@@ -64,8 +65,14 @@ function vkIasBackendPlugin(): Plugin {
           acceptsHtml &&
           fs.existsSync(distIndex)
         ) {
+          const prerendered = path.join(distDir, url, 'index.html');
           const html = fs
-            .readFileSync(distIndex, 'utf8')
+            .readFileSync(
+              prerendered.startsWith(distDir + path.sep) && fs.existsSync(prerendered)
+                ? prerendered
+                : distIndex,
+              'utf8'
+            )
             .replace(
               '<meta name="vk-api-mode" content="static" />',
               '<meta name="vk-api-mode" content="live" />'
@@ -96,6 +103,7 @@ export default defineConfig({
         ? {
             '/api': { target: 'http://localhost:4000', changeOrigin: true },
             '/sitemap.xml': { target: 'http://localhost:4000', changeOrigin: true },
+            '/sitemap.html': { target: 'http://localhost:4000', changeOrigin: true },
             '/robots.txt': { target: 'http://localhost:4000', changeOrigin: true },
           }
         : undefined,

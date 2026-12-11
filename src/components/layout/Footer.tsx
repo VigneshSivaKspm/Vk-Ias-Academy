@@ -225,6 +225,9 @@ export function Footer() {
               <Link to="/refund-policy" className="hover:text-white transition-colors">
                 {t.footer.refund}
               </Link>
+              <a href="/sitemap.html" className="hover:text-[#C6A15B] transition-colors">
+                Sitemap
+              </a>
               <a
                 href="/sitemap.xml"
                 className="hover:text-[#C6A15B] transition-colors"

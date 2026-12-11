@@ -65,6 +65,9 @@ export function PageMeta({
     ensureMeta('name', 'twitter:description', description);
     ensureMeta('name', 'twitter:image', ogImage);
 
+    // A noindex page must not claim to be a copy of whichever page set the last canonical
+    if (noIndex) document.querySelector('link[rel="canonical"]')?.remove();
+
     if (canonicalPath && !noIndex) {
       const canonicalHref = buildCanonicalUrl(canonicalPath, baseUrl);
       let link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
