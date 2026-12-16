@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { FloatingWhatsApp } from './FloatingWhatsApp';
+import { FloatingSocial } from './FloatingSocial';
 import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { useScrollReveal } from '@/components/motion/useScrollReveal';
 
@@ -35,6 +36,7 @@ export function MainLayout({
       </main>
       <Footer />
       <FloatingWhatsApp courseName={whatsappCourseName} />
+      <FloatingSocial />
     </div>
   );
 }
